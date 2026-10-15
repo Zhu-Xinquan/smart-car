@@ -1,0 +1,22 @@
+# ADS / Eclipse 编译输出
+Debug/
+Release/
+.metadata/
+
+# 临时验证目录（含 code/ 头文件的影子副本，勿提交）
+.verify/
+.verify-workspace/
+
+# Claude Code 会话数据
+.claude/
+
+# 编辑器 / 系统
+*~
+*.swp
+Thumbs.db
+desktop.ini
+
+# 手工备份
+*.bak
+*.bak-*
+*.orig
