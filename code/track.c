@@ -1524,12 +1524,19 @@ void trackline(void)
     /* P 项使用本帧裸偏差；切换时不额外滤波或限速 */
     *track_raw_deviation() = deviation;
 
-/* devfilt 只用于稳态：NORMAL / CROSS 切换当帧跳过滤波，直接用当前值更新记忆 */
+/* NORMAL / CROSS / 左右 DETECT 切换当帧重置原有 devfilt 记忆，避免旧偏差延续到下一帧。 */
     if (!track_in_ring)
     {
         if (!dev_filter_have ||
-            (state_at_frame_start == TRACK_STATE_NORMAL && track_state == TRACK_STATE_CROSS) ||
-            (state_at_frame_start == TRACK_STATE_CROSS && track_state == TRACK_STATE_NORMAL))
+            (state_at_frame_start != track_state &&
+             (state_at_frame_start == TRACK_STATE_NORMAL ||
+              state_at_frame_start == TRACK_STATE_CROSS ||
+              state_at_frame_start == TRACK_STATE_ENTRY_LEFT_DETECT ||
+              state_at_frame_start == TRACK_STATE_ENTRY_RIGHT_DETECT) &&
+             (track_state == TRACK_STATE_NORMAL ||
+              track_state == TRACK_STATE_CROSS ||
+              track_state == TRACK_STATE_ENTRY_LEFT_DETECT ||
+              track_state == TRACK_STATE_ENTRY_RIGHT_DETECT)))
         {
             dev_filter_out = deviation;
             dev_filter_have = 1;

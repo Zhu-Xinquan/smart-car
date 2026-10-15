@@ -9,7 +9,7 @@ int16 right;
 /* 上一次 PD 求差速的输出 */
 int16 pd_turn_output;
 
-/* 只记录控制侧上次使用的状态，供 NORMAL / CROSS 切换当帧清除D项历史。 */
+/* 记录上次控制状态，供 NORMAL / CROSS / 左右 DETECT 切换当帧对齐 D 项基准。 */
 static TrackState_t turn_last_state = TRACK_STATE_NORMAL;
 static uint8 turn_state_have = 0;
 
@@ -60,9 +60,15 @@ int16 diff_turn_get_diff(int16 deviation)
     /* ---- 把环岛偏置从 D 项里剔出去（2026-10-13）---- */
     dev_pure = (int16)((int)deviation - (int)deviation_bias);
 
-    if (turn_state_have &&
-        ((turn_last_state == TRACK_STATE_NORMAL && turn_state == TRACK_STATE_CROSS) ||
-         (turn_last_state == TRACK_STATE_CROSS && turn_state == TRACK_STATE_NORMAL)))
+    if (turn_state_have && turn_last_state != turn_state &&
+        (turn_last_state == TRACK_STATE_NORMAL ||
+         turn_last_state == TRACK_STATE_CROSS ||
+         turn_last_state == TRACK_STATE_ENTRY_LEFT_DETECT ||
+         turn_last_state == TRACK_STATE_ENTRY_RIGHT_DETECT) &&
+        (turn_state == TRACK_STATE_NORMAL ||
+         turn_state == TRACK_STATE_CROSS ||
+         turn_state == TRACK_STATE_ENTRY_LEFT_DETECT ||
+         turn_state == TRACK_STATE_ENTRY_RIGHT_DETECT))
     {
         /* 仅消除换算法当帧的假差分：D项为0，下一帧恢复正常KD计算。
          * 不将last_deviation置0，否则当前偏差非0时反而会制造一次差分。 */

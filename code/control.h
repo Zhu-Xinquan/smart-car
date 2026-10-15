@@ -15,7 +15,7 @@ typedef struct {
     float kd;               // 偏差微分系数**基准**（正常循迹；自适应 kd 以它为原点）
     float kp_ring;          // 偏差比例系数（环岛状态）
     float kd_ring;          // 偏差微分系数（环岛状态；不做自适应，原样出力）
-    int16 last_deviation;   // 上一帧纯相机偏差（两套 PD 共用；NORMAL / CROSS 切换时重取）
+    int16 last_deviation;   // 上一帧纯相机偏差（两套 PD 共用；NORMAL / CROSS / DETECT 切换时对齐）
     int16 max_diff;         // 最大差速限幅（正常循迹：NORMAL / CROSS）
     int16 max_diff_ring;    // 最大差速限幅（环岛状态）
     int16 dead_zone;        // 死区（|deviation| < dead_zone 不转向；两套共用）
