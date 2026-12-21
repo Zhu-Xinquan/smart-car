@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无线图传 · 3.0 全帧回放</title>
+<style>
+:root{color-scheme:dark;--bg:#101720;--surface:#192530;--line:#334554;--text:#edf4fb;--muted:#b2c2d1;--accent:#8ce3ce}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:1040px;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+h1{font-size:29px;line-height:1.2;margin:3px 0 8px}h2{font-size:16px;margin:0 0 10px}p{margin:8px 0 14px}
+.caption{color:var(--muted);font-size:14px}.tag{color:var(--accent);font-weight:650;letter-spacing:.08em}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+button,select{font:inherit;color:var(--text);background:#263847;border:1px solid #52687b;border-radius:6px;padding:6px 10px}
+button:not(:disabled){cursor:pointer}button:not(:disabled):hover{background:#314b5e}button:disabled,select:disabled{opacity:.46}
+#connect{background:#7cdac4;color:#142a2a;border-color:#7cdac4;font-weight:650}#connect:not(:disabled):hover{background:#a0ecda}
+#status{min-height:1.6em;color:var(--accent);overflow-wrap:anywhere}
+#txtLink{color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,230px);gap:16px;align-items:start}
+.screen{position:relative;width:100%;aspect-ratio:94/60;border:1px solid #465a6c;background:#080c10;border-radius:6px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);pointer-events:none}#empty[hidden]{display:none}
+.legend{margin:0;padding:0;list-style:none}.legend li{display:flex;gap:8px;align-items:center;margin:6px 0}.dot{width:13px;height:13px;flex:none;border:1px solid #a9bac8;border-radius:3px}
+#position{flex:1;min-width:120px;accent-color:#7cdac4}#details{font-variant-numeric:tabular-nums}label{white-space:nowrap}
+@media(max-width:665px){body{padding:13px}.panel{padding:12px}.layout{grid-template-columns:1fr}.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0 10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="tag">3.0 / TFT180 · 全帧回放</div>
+ <h1>无线图传</h1>
+ <p>查看车屏的 94 × 60 摄像头画面。灰度或二值底图、叠加标记及覆盖顺序都来自车端同一帧。</p>
+</header>
+<section class="panel" aria-label="串口与文件">
+ <p class="caption">车端开启 <b>disp → imtx</b>，选 <b>dryrun</b>（不转电机）或 <b>launch</b>。电脑用 Edge 或 Chrome 打开本页，关闭占用同一 COM 口的工具，再连接无线接收端。默认 921600、8N1、无流控。</p>
+ <div class="bar">
+  <button id="connect" type="button">连接串口</button>
+  <label>波特率 <select id="baud"><option>115200</option><option>230400</option><option>460800</option><option selected>921600</option></select></label>
+  <button id="clear" type="button" title="清空画面和未保存记录，不断开串口">清空重新接收</button>
+  <button id="save" type="button" aria-describedby="txtHint" disabled>下载图传 TXT</button>
+  <button id="jpg" type="button" disabled>保存当前 JPG</button>
+  <button id="import" type="button" aria-describedby="txtHint">打开图传 TXT</button><input id="file" type="file" accept=".txt,text/plain" hidden>
+ </div>
+ <div id="status" role="status">未连接。也可以打开本页下载的 TXT 回放。</div>
+ <div id="txtHint" class="caption">收到完整的 3.0 图像后才能下载 TXT。</div>
+ <div id="txtDownload" class="caption" hidden><span id="txtResult" role="status"></span> <a id="txtLink" hidden>重试下载此 TXT</a></div>
+</section>
+<main class="panel">
+ <div class="layout">
+  <div class="screen"><canvas id="view" width="94" height="60" aria-label="与车屏一致的摄像头图像区"></canvas><div id="empty">等待完整图像帧</div></div>
+  <aside aria-label="图像颜色说明">
+   <h2>车屏颜色</h2>
+   <ul class="legend">
+    <li><span class="dot" data-palette="0"></span>左边界</li>
+    <li><span class="dot" data-palette="1"></span>右边界</li>
+    <li><span class="dot" data-palette="2"></span>中线 / 环岛目标 / 十字远角</li>
+    <li><span class="dot" data-palette="3"></span>环岛回折角 / 十字最长白列</li>
+    <li><span class="dot" data-palette="4"></span>普通十字拐点</li>
+    <li><span class="dot" data-palette="5"></span>前瞻行</li>
+    <li><span class="dot" data-palette="6"></span>斑马线上下沿</li>
+   </ul>
+   <p class="caption">具体标记随循迹状态变化。<code>disp.gray</code> 切换底图，不要求开启车屏的 <code>disp.img</code>。</p>
+  </aside>
+ </div>
+ <div class="bar" aria-label="逐帧回放">
+  <button id="play" type="button" disabled>播放</button><button id="playAll" type="button" disabled>从头播放全部</button><button id="previous" type="button" disabled>上一帧</button>
+  <input id="position" type="range" min="0" max="0" value="0" aria-label="回放位置" disabled>
+  <button id="next" type="button" disabled>下一帧</button>
+  <label>速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+  <label><input id="live" type="checkbox" checked> 跟随最新</label>
+ </div>
+ <div id="details">尚无画面。</div>
+ <div id="stats" class="caption">完整图像 0 帧</div>
+</main>
+<p class="caption">本页接收 3.0 的 <code>TFT4</code> 二进制图传，兼容 <code>TFT3</code>、<code>TFT2</code> 和旧 <code>#TFT1</code>，不读取只有边线的 <code>#IMG1</code> 画面。「Y轴角」是所选帧在车端的 Y 轴累计角（度），「处理耗时」是所选帧在车端 CPU1 的图像处理用时，与车屏 <code>ms</code> 口径一致；旧帧未记录这两项。校验通过的完整帧全部保留，可逐帧查看或下载 TXT。点「从头播放全部」可按接收顺序播放；边收边播时，播到末尾会等下一帧。「跟随最新」仅影响实时预览，不会丢弃中间帧。</p>
+<script id="tft-protocol">
+'use strict';
+const TFT = Object.freeze({width:94, height:60, grayCount:64, colors:7, chunk:144, hashBytes:4, tag:'#TFT1,'});
+const TFT_PIXELS = TFT.width * TFT.height;
+const TFT_PALETTE_BYTES = TFT.colors * 2;
+const TFT_MAX_BYTES = TFT_PIXELS + TFT_PALETTE_BYTES + TFT.hashBytes;
+const TFT_MAX_PARTS = Math.ceil(TFT_MAX_BYTES / TFT.chunk);
+const TFT_LINE_MAX = 256;
+const TFT2 = Object.freeze({name:'TFT2', tag:'#TFT2,', magic:0x32, header:22});
+const TFT3 = Object.freeze({name:'TFT3', tag:'#TFT3,', magic:0x33, header:26});
+/* TFT4 在 TFT3 包头后追加 4 字节 Y 轴累计角 ×100（有符号）。 */
+const TFT4 = Object.freeze({name:'TFT4', tag:'#TFT4,', magic:0x34, header:30});
+const TFT_BINARY_FORMAT = Object.freeze({TFT2, TFT3, TFT4});
+const TFT_BINARY_PALETTE = Object.freeze([0xf800, 0x001f, 0xffe0, 0x07e0, 0xf81f, 0xfe19, 0x07ff]);
+const TFT_BINARY_PACKET_MAX = TFT4.header + TFT_PIXELS + TFT.hashBytes;
+const TFT_BINARY_COBS_MAX = TFT_BINARY_PACKET_MAX + Math.floor(TFT_BINARY_PACKET_MAX / 254) + 1;
+const TFT_BINARY_LINE_MAX = TFT3.tag.length + 4 * Math.ceil(TFT_BINARY_PACKET_MAX / 3);
+const TFT_BINARY_SHIFTED = [TFT.width - 1, TFT.width + 1, TFT.width - 2, TFT.width + 2];
+
+function validTftHash(bytes, view, end) {
+  let hash = 2166136261;
+  for (let i = 0; i < end; i++) hash = Math.imul(hash ^ bytes[i], 16777619);
+  return (hash >>> 0) === view.getUint32(end, true);
+}
+
+function parseTftPart(line) {
+  if (line.length > TFT_LINE_MAX) return null;
+  const match = /^#TFT1,(\d{1,10}),(\d{1,10}),(\d{1,2}),(\d{1,2}),(\d{1,2}),([01]),(-?\d{1,10}),([A-Za-z0-9+/]+={0,2})$/.exec(line);
+  if (!match) return null;
+  const [seq, tick, part, parts, state, gray, err100] = match.slice(1, 8).map(Number);
+  if (seq > 0xffffffff || tick > 0xffffffff || parts < 1 || parts > TFT_MAX_PARTS ||
+      part >= parts || state > 9 || err100 < -2147483648 || err100 > 2147483647) return null;
+  const text = match[8];
+  if (text.length > 4 * TFT.chunk / 3 || text.length % 4 !== 0) return null;
+  let decoded;
+  try { decoded = atob(text); } catch (_) { return null; }
+  if (!decoded.length || (part < parts - 1 && decoded.length !== TFT.chunk) ||
+      part * TFT.chunk + decoded.length > TFT_MAX_BYTES) return null;
+  return {seq, tick, part, parts, state, gray, err100, decoded};
+}
+
+// 不提供像素缓冲时只检查码流结构。历史帧保留压缩包，查看时才展开。
+function unpackTft1Pixels(bytes, pixels) {
+  const end = bytes.length - TFT.hashBytes;
+  let out = 0;
+  for (let i = TFT_PALETTE_BYTES; i < end;) {
+    let code = bytes[i++], run = 1;
+    if (code >= 0x80) {
+      run = (code & 0x7f) + 2;
+      if (i === end) return false;
+      code = bytes[i++];
+    }
+    if (code >= TFT.grayCount + TFT.colors || out + run > TFT_PIXELS) return false;
+    if (pixels) pixels.fill(code, out, out + run);
+    out += run;
+  }
+  return out === TFT_PIXELS;
+}
+
+function readTft1Palette(bytes) {
+  const end = bytes.length - TFT.hashBytes;
+  if (end <= TFT_PALETTE_BYTES || bytes.length > TFT_MAX_BYTES) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (!validTftHash(bytes, view, end) || !unpackTft1Pixels(bytes)) return null;
+  return Array.from({length:TFT.colors}, (_, i) => view.getUint16(i * 2, true));
+}
+
+class TftAssembler {
+  constructor() { this.reset(); }
+  reset() { this.pending = null; this.rejected = 0; }
+  discard() { if (this.pending) this.rejected++; this.pending = null; }
+  read(line) {
+    const part = parseTftPart(line);
+    if (!part) {
+      if (this.pending) this.discard(); else this.rejected++;
+      return null;
+    }
+    const {seq, tick, parts, state, gray, err100, decoded} = part;
+    if (part.part === 0) {
+      this.discard();
+      this.pending = {seq, tick, parts, state, gray, err100, next:0, length:0,
+                      bytes:new Uint8Array(parts * TFT.chunk)};
+    }
+    const p = this.pending;
+    if (!p || p.next !== part.part || p.seq !== seq || p.tick !== tick || p.parts !== parts ||
+        p.state !== state || p.gray !== gray || p.err100 !== err100) {
+      this.discard();
+      return null;
+    }
+    for (let i = 0; i < decoded.length; i++) p.bytes[p.length++] = decoded.charCodeAt(i);
+    if (++p.next < parts) return null;
+    this.pending = null;
+    const bytes = p.bytes.subarray(0, p.length);
+    const palette = readTft1Palette(bytes);
+    if (!palette) { this.rejected++; return null; }
+    return {seq, tick, state, gray, err100, imageTimeUs:null, palette, protocol:'TFT1', packet:bytes.slice()};
+  }
+}
+
+function unpackTftBinaryPixels(bytes, header, pixels) {
+  const end = bytes.length - TFT.hashBytes;
+  let out = 0;
+  for (let i = header; i < end;) {
+    const token = bytes[i++];
+    if (token < TFT.grayCount + TFT.colors) {
+      if (out === TFT_PIXELS) return false;
+      if (pixels) pixels[out] = token;
+      out++;
+      continue;
+    }
+    let back, run, extended = false;
+    if (token < 128) {
+      back = TFT.width; run = token - 71 + 2; extended = token === 127;
+    } else if (token < 192) {
+      back = 1; run = token - 128 + 2; extended = token === 191;
+    } else if (token < 240) {
+      const offset = token - 192;
+      back = TFT_BINARY_SHIFTED[Math.floor(offset / 12)]; run = offset % 12 + 2;
+    } else if (token < 244) {
+      back = TFT_BINARY_SHIFTED[token - 240]; run = 14; extended = true;
+    } else return false;
+    if (extended) {
+      if (i === end) return false;
+      run += bytes[i++];
+    }
+    const stop = out + run;
+    if (back > out || stop > TFT_PIXELS) return false;
+    // 按正向逐像素复制，允许读到本次刚写入的像素（例如长串同色）。
+    if (pixels) for (let p = out; p < stop; p++) pixels[p] = pixels[p - back];
+    out = stop;
+  }
+  return out === TFT_PIXELS;
+}
+
+function readTftBinaryPacket(bytes, expectedFormat) {
+  if (bytes[0] !== 0x54 || bytes[1] !== 0x46 || bytes[2] !== 0x54) return null;
+  const format = bytes[3] === TFT4.magic ? TFT4
+               : bytes[3] === TFT3.magic ? TFT3
+               : bytes[3] === TFT2.magic ? TFT2 : null;
+  const end = bytes.length - TFT.hashBytes;
+  if (!format || (expectedFormat && format !== expectedFormat) ||
+      end <= format.header || end > format.header + TFT_PIXELS) return null;
+  const state = bytes[20], gray = bytes[21];
+  if (state > 9 || gray > 1) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (!validTftHash(bytes, view, end) || !unpackTftBinaryPixels(bytes, format.header)) return null;
+  // COBS 的解码缓冲会被下一帧复用，历史记录必须持有独立的副本。
+  return {seq:view.getUint32(4, true), tick:view.getUint32(8, true), dropped:view.getUint32(12, true),
+          err100:view.getInt32(16, true), state, gray,
+          imageTimeUs:format !== TFT2 ? view.getUint32(22, true) : null,
+          yAngle100:format === TFT4 ? view.getInt32(26, true) : null,
+          palette:TFT_BINARY_PALETTE, protocol:format.name, packet:bytes.slice()};
+}
+
+function parseTftBinaryRecord(line, format) {
+  if (!line.startsWith(format.tag) || line.length > TFT_BINARY_LINE_MAX) return null;
+  const text = line.slice(format.tag.length);
+  if (text.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(text)) return null;
+  let bytes;
+  try { bytes = atob(text); } catch (_) { return null; }
+  return readTftBinaryPacket(Uint8Array.from(bytes, ch => ch.charCodeAt(0)), format);
+}
+
+function formatTftRecord(frame) {
+  const {seq, tick, state, gray, err100, packet} = frame;
+  const format = TFT_BINARY_FORMAT[frame.protocol];
+  if (format) return format.tag + btoa(String.fromCharCode(...packet)) + '\r\n';
+  const parts = Math.ceil(packet.length / TFT.chunk);
+  let text = '';
+  for (let part = 0; part < parts; part++) {
+    const chunk = packet.subarray(part * TFT.chunk, (part + 1) * TFT.chunk);
+    text += `${TFT.tag}${seq},${tick},${part},${parts},${state},${gray},${err100},${btoa(String.fromCharCode(...chunk))}\r\n`;
+  }
+  return text;
+}
+
+// input 不包含两端的 0；scratch 在下一帧时复用。
+function decodeCobs(input, scratch) {
+  let i = 0, out = 0;
+  while (i < input.length) {
+    const code = input[i++], count = code - 1;
+    if (code === 0 || i + count > input.length || out + count > scratch.length) return null;
+    scratch.set(input.subarray(i, i + count), out);
+    i += count; out += count;
+    if (code !== 255 && i < input.length) {
+      if (out === scratch.length) return null;
+      scratch[out++] = 0;
+    }
+  }
+  return scratch.subarray(0, out);
+}
+
+class TftBinary {
+  constructor(onPacket) {
+    this.onPacket = onPacket;
+    this.bytes = new Uint8Array(TFT_BINARY_COBS_MAX);
+    this.scratch = new Uint8Array(TFT_BINARY_PACKET_MAX);
+    this.reset();
+  }
+  clear() { this.synced = this.overflow = false; this.length = 0; }
+  reset() { this.rejected = 0; this.clear(); }
+  discard() {
+    if (this.length || this.overflow) this.rejected++;
+    this.clear();
+  }
+  push(chunk) {
+    let at = 0;
+    while (at < chunk.length) {
+      const zero = chunk.indexOf(0, at);
+      const end = zero < 0 ? chunk.length : zero;
+      if (this.synced && !this.overflow) {
+        if (this.length + end - at > this.bytes.length) this.overflow = true;
+        else {
+          this.bytes.set(chunk.subarray(at, end), this.length);
+          this.length += end - at;
+        }
+      }
+      if (zero < 0) break;
+      if (this.overflow) this.rejected++;
+      else if (this.length) {
+        const packet = decodeCobs(this.bytes.subarray(0, this.length), this.scratch);
+        if (!packet || !this.onPacket(packet)) this.rejected++;
+      }
+      // 首次 0 前的字节可能是帧尾，不当作坏帧；连续定界符也不是一帧。
+      this.synced = true;
+      this.overflow = false;
+      this.length = 0;
+      at = zero + 1;
+    }
+  }
+}
+
+// 串口/文件可以拆在任意字节处；残行过长则丢到下一换行，不积累乱码。
+class TftLines {
+  constructor(onLine) { this.onLine = onLine; this.reset(); }
+  reset() { this.rest = ''; this.overflow = false; }
+  push(text) {
+    let at = 0;
+    while (at < text.length) {
+      const newline = text.indexOf('\n', at);
+      const end = newline < 0 ? text.length : newline;
+      if (!this.overflow) {
+        if (this.rest.length + end - at <= TFT_BINARY_LINE_MAX + 1) this.rest += text.slice(at, end);
+        else { this.rest = ''; this.overflow = true; }
+      }
+      if (newline < 0) break;
+      this.finish();
+      at = newline + 1;
+    }
+  }
+  finish() {
+    if (this.rest) this.onLine(this.rest.trimEnd());
+    this.reset();
+  }
+}
+
+function rgb565(value) {
+  const r = (value >>> 11) & 31, g = (value >>> 5) & 63, b = value & 31;
+  return [(r << 3) | (r >>> 2), (g << 2) | (g >>> 4), (b << 3) | (b >>> 2)];
+}
+
+const tftGray = Array.from({length:TFT.grayCount}, (_, i) => {
+  const rb = i >>> 1;
+  return rgb565((rb << 11) | (i << 5) | rb);
+});
+function writeTftRgba(frame, rgba) {
+  const colors = tftGray.concat(frame.palette.map(rgb565));
+  for (let i = 0, j = 0; i < frame.pixels.length; i++) {
+    const c = colors[frame.pixels[i]];
+    rgba[j++] = c[0]; rgba[j++] = c[1]; rgba[j++] = c[2]; rgba[j++] = 255;
+  }
+}
+</script>
+<script id="tft-viewer">
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('view'), ctx = canvas.getContext('2d', {alpha:false});
+const render = ctx.createImageData(TFT.width, TFT.height), shownPixels = new Uint8Array(TFT_PIXELS);
+const swatches = [...document.querySelectorAll('[data-palette]')];
+const stateNames = ['NORL', 'L_DET', 'R_DET', 'L-RING', 'R-RING', 'L_in', 'R_in', 'FOUND', 'LFOUND', 'CROSS'];
+const frames = [], assembler = new TftAssembler(), lines = new TftLines(onLine);
+const binary = new TftBinary(onBinaryPacket);
+let selected = 0, packetBytes = 0, badRecords = 0, legacy = false, sawTft = false;
+let session = null, connecting = false, importing = false, refreshQueued = false;
+let playing = false, playbackTimer = null, lastDrawn = null;
+
+function status(message) { $('status').textContent = message; }
+function acceptFrame(frame) {
+  sawTft = true;
+  frames.push(frame);
+  packetBytes += frame.packet.length;
+  const {protocol} = frame;
+  if ($('live').checked) selected = frames.length - 1;
+  if (session && !session.protocol) {
+    session.protocol = protocol;
+    if (protocol === 'TFT1') binary.clear();
+    else { lines.reset(); assembler.discard(); }
+  }
+  if (session && !session.received) {
+    session.received = true;
+    status(`已连接 · ${session.baud} · 正在接收 ${protocol} 图像`);
+  }
+}
+function onBinaryPacket(packet) {
+  const frame = readTftBinaryPacket(packet);
+  if (!frame) return false;
+  acceptFrame(frame);
+  return true;
+}
+function onLine(line) {
+  if (importing) {
+    const tft4Marker = line.lastIndexOf(TFT4.tag), tft3Marker = line.lastIndexOf(TFT3.tag), tft2Marker = line.lastIndexOf(TFT2.tag);
+    const marker = Math.max(tft4Marker, tft3Marker, tft2Marker);
+    if (marker >= 0) {
+      sawTft = true;
+      assembler.discard();
+      const format = marker === tft4Marker ? TFT4 : marker === tft3Marker ? TFT3 : TFT2;
+      const frame = parseTftBinaryRecord(line.slice(marker), format);
+      if (frame) acceptFrame(frame); else badRecords++;
+      return;
+    }
+  }
+  const marker = line.lastIndexOf(TFT.tag);
+  if (marker < 0) {
+    if (!legacy && line.includes('#IMG1,')) {
+      legacy = true;
+      if (!importing && !sawTft && !session?.protocol) status('收到旧 #IMG1；请烧录支持 TFT4 的 3.0 固件。');
+    }
+    return;
+  }
+  sawTft = true;
+  const frame = assembler.read(line.slice(marker));
+  if (frame) acceptFrame(frame);
+}
+function refreshSoon() {
+  if (refreshQueued) return;
+  refreshQueued = true;
+  requestAnimationFrame(() => { refreshQueued = false; refresh(); });
+}
+function refresh() {
+  const frame = frames[selected];
+  if (frame !== lastDrawn || !frame) {
+    if (frame) {
+      const format = TFT_BINARY_FORMAT[frame.protocol];
+      if (format) unpackTftBinaryPixels(frame.packet, format.header, shownPixels);
+      else unpackTft1Pixels(frame.packet, shownPixels);
+      writeTftRgba({palette:frame.palette, pixels:shownPixels}, render.data);
+      ctx.putImageData(render, 0, 0);
+    } else { ctx.clearRect(0, 0, TFT.width, TFT.height); }
+    const palette = frame ? frame.palette : TFT_BINARY_PALETTE;
+    for (const swatch of swatches) swatch.style.backgroundColor = `rgb(${rgb565(palette[swatch.dataset.palette]).join(',')})`;
+    lastDrawn = frame;
+  }
+  $('empty').hidden = !!frame;
+  const imageTime = frame?.imageTimeUs == null ? '未记录' : `${(frame.imageTimeUs / 1000).toFixed(3)} ms`;
+  const yAngle = frame?.yAngle100 == null ? '未记录' : `${(frame.yAngle100 / 100).toFixed(2)}°`;
+  $('details').textContent = frame ? `${selected + 1} / ${frames.length}  ·  seq ${frame.seq}  ·  ${stateNames[frame.state]}  ·  ${frame.gray ? '灰度' : '二值'}  ·  偏差 ${(frame.err100 / 100).toFixed(2)}  ·  Y轴角 ${yAngle}  ·  处理耗时 ${imageTime}` : '尚无画面。';
+  const dropped = frames[frames.length - 1]?.dropped;
+  const overflow = dropped == null ? '车端累计溢出 —' : `车端累计溢出 ${dropped} 帧（截至最新收到帧）`;
+  $('stats').textContent = `完整图像 ${frames.length} 帧 · ${overflow} · 网页丢弃坏包/残帧 ${binary.rejected + assembler.rejected + badRecords} · 压缩包 ${(packetBytes / 1048576).toFixed(2)} MiB`;
+  $('position').max = Math.max(0, frames.length - 1);
+  $('position').value = selected;
+  $('position').disabled = frames.length < 2 || importing;
+  $('previous').disabled = !frame || selected === 0 || importing;
+  $('next').disabled = !frame || selected === frames.length - 1 || importing;
+  $('playAll').disabled = $('play').disabled = !frame || importing;
+  $('play').textContent = playing ? (playbackTimer === null ? '暂停（等新帧）' : '暂停') : '播放';
+  $('jpg').disabled = !frame || importing;
+  const portBusy = connecting || !!session;
+  const txtHint = frames.length ? `可下载全部 ${frames.length} 帧。`
+    : sawTft || binary.rejected ? '还没有通过校验的完整帧，暂不能下载 TXT。'
+    : legacy ? '旧 #IMG1 没有完整的 3.0 车屏信息，不能生成可回放的 TXT。'
+    : '收到完整的 3.0 图像后才能下载 TXT。';
+  $('txtHint').textContent = txtHint + (portBusy ? ' 下载不用断开串口，打开 TXT 回放前请先断开。' : '');
+  $('save').disabled = !frames.length || importing;
+  $('clear').disabled = importing;
+  $('import').disabled = importing || portBusy;
+  $('connect').disabled = importing || connecting || !!session?.closing;
+  $('connect').textContent = session ? '断开串口' : connecting ? '正在连接…' : '连接串口';
+  $('baud').disabled = connecting || !!session;
+}
+function cancelPlaybackTimer() {
+  if (playbackTimer !== null) clearTimeout(playbackTimer);
+  playbackTimer = null;
+}
+function stopPlayback() { cancelPlaybackTimer(); playing = false; }
+function resetRecord() {
+  stopPlayback();
+  frames.length = 0;
+  selected = packetBytes = badRecords = 0;
+  legacy = sawTft = false;
+  clearTxtDownload();
+  lines.reset();
+  assembler.reset();
+  binary.reset();
+  if (session) session.received = false;
+  $('live').checked = true;
+  refresh();
+}
+function selectFrame(index) {
+  stopPlayback();
+  $('live').checked = false;
+  selected = Math.min(Math.max(0, index), Math.max(0, frames.length - 1));
+  refresh();
+}
+function schedulePlayback() {
+  if (!playing || playbackTimer !== null) return;
+  const next = frames[selected + 1];
+  if (!next) {
+    // 串口仍在接收时，当前末帧不是回放终点；下一批数据到来时再续播。
+    if (!session) stopPlayback();
+    return;
+  }
+  // STM 10ns/tick，按无符号差处理回绕。超过两秒的暂停不拖长回放。
+  const elapsed = ((next.tick - frames[selected].tick) >>> 0) / 100000;
+  const wait = Math.min(2000, Math.max(10, elapsed)) / Number($('speed').value);
+  playbackTimer = setTimeout(() => {
+    playbackTimer = null;
+    selected++;
+    schedulePlayback();
+    refresh();
+  }, wait);
+}
+function startPlayback(fromStart) {
+  if (!frames.length || importing) return;
+  stopPlayback();
+  if (fromStart || $('live').checked || (!session && selected === frames.length - 1)) selected = 0;
+  $('live').checked = false;
+  playing = true;
+  schedulePlayback();
+  refresh();
+}
+function clearTxtDownload() {
+  const link = $('txtLink');
+  const url = link.getAttribute('href');
+  link.removeAttribute('href');
+  link.hidden = true;
+  $('txtResult').textContent = '';
+  $('txtDownload').hidden = true;
+  // 保留可重试的链接直到下次下载或清空；给已发起的下载留出读取时间。
+  if (url) setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+function downloadTxt() {
+  if (!frames.length || importing) return;
+  clearTxtDownload();
+  const link = $('txtLink'), result = $('txtResult');
+  $('txtDownload').hidden = false;
+  try {
+    const parts = frames.map(formatTftRecord);
+    const name = `3.0-图传-${Date.now()}.txt`;
+    link.href = URL.createObjectURL(new Blob(parts, {type:'text/plain;charset=utf-8'}));
+    link.download = name;
+    link.hidden = false;
+    link.click();
+    result.textContent = `已请求下载 ${name}（${parts.length} 帧）。请在浏览器的下载列表（Ctrl+J）查看。`;
+  } catch (error) {
+    result.textContent = `无法发起 TXT 下载：${error.message}`;
+  }
+}
+function download(url, fileName) {
+  const anchor = document.createElement('a');
+  anchor.href = url; anchor.download = fileName; anchor.hidden = true;
+  document.body.append(anchor);
+  try { anchor.click(); } finally { anchor.remove(); }
+}
+
+async function connectSerial() {
+  if (connecting || importing) return;
+  if (session) {
+    session.closing = true;
+    refresh();
+    try { await session.reader.cancel(); } catch (_) { /* 设备已断开也会进入清理 */ }
+    return;
+  }
+  if (!navigator.serial) {
+    status('当前浏览器没有串口访问功能。请用 Edge 或 Chrome 打开，或直接导入 TXT。');
+    return;
+  }
+  const baud = Number($('baud').value);
+  let port, reader, opened = false, message = '串口已断开。保留已接收的画面。';
+  connecting = true;
+  refresh();
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({baudRate:baud, dataBits:8, stopBits:1, parity:'none', flowControl:'none', bufferSize:16 * 1024});
+    opened = true;
+    reader = port.readable.getReader();
+    session = {reader, baud, closing:false, protocol:null, received:false};
+    connecting = false;
+    lines.reset(); assembler.discard(); legacy = sawTft = false;
+    status(`已连接 · ${baud} · 等待图像（请确认 disp.imtx 已开启并已进入运行）`);
+    refresh();
+    const decoder = new TextDecoder();
+    while (!session.closing) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      if (session.closing) break;
+      // 两种协议只在探测阶段并行尝试；首个完整帧校验通过后固定接收方式。
+      if (session.protocol !== 'TFT1') binary.push(value);
+      if (!session.protocol || session.protocol === 'TFT1') lines.push(decoder.decode(value, {stream:true}));
+      schedulePlayback();
+      refreshSoon();
+    }
+  } catch (error) {
+    if (!session?.closing) message = error.name === 'NotFoundError' && !opened ? '未选择串口。' : `串口错误：${error.message}`;
+  } finally {
+    reader?.releaseLock();
+    if (opened) { try { await port.close(); } catch (_) { /* 设备或端口已关闭 */ } }
+    lines.reset(); assembler.discard(); binary.discard();
+    session = null; connecting = false;
+    schedulePlayback();
+    status(message); refresh();
+  }
+}
+
+async function importTxt(file) {
+  if (!file || session || connecting || importing) return;
+  if (frames.length && !confirm('打开 TXT 将替换当前记录。确定继续吗？')) return;
+  importing = true;
+  resetRecord();
+  status(`正在读取 ${file.name}…`);
+  let reader;
+  try {
+    reader = file.stream().getReader();
+    const decoder = new TextDecoder();
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      lines.push(decoder.decode(value, {stream:true}));
+    }
+    lines.push(decoder.decode());
+    lines.finish(); assembler.discard();
+    status(frames.length ? `已读取 ${file.name} · ${frames.length} 帧` : !sawTft && legacy ? '这是旧 #IMG1 日志，无法还原车屏叠加。' : '文件中没有完整的 3.0 TFT4、TFT3、TFT2 或 #TFT1 图像。');
+    $('live').checked = false;
+    selected = 0;
+  } catch (error) {
+    status(`读取失败：${error.message}`);
+  } finally {
+    reader?.releaseLock();
+    importing = false; refresh();
+  }
+}
+
+$('connect').onclick = connectSerial;
+$('clear').onclick = () => { resetRecord(); status(session ? '已清空；串口保持连接，等待新帧。' : '已清空。'); };
+$('import').onclick = () => $('file').click();
+$('file').onchange = () => { const file = $('file').files[0]; $('file').value = ''; void importTxt(file); };
+$('save').onclick = downloadTxt;
+$('jpg').onclick = () => { const frame = frames[selected]; if (frame) { refresh(); download(canvas.toDataURL('image/jpeg', 1), `3.0-图传-${frame.seq}.jpg`); } };
+$('previous').onclick = () => selectFrame(selected - 1);
+$('next').onclick = () => selectFrame(selected + 1);
+$('position').oninput = () => selectFrame(Number($('position').value));
+$('live').onchange = () => { stopPlayback(); if ($('live').checked && frames.length) selected = frames.length - 1; refresh(); };
+$('speed').onchange = () => {
+  if (playing) { cancelPlaybackTimer(); schedulePlayback(); refresh(); }
+};
+$('play').onclick = () => {
+  if (playing) { stopPlayback(); refresh(); }
+  else startPlayback(false);
+};
+$('playAll').onclick = () => startPlayback(true);
+refresh();
+</script>
+</body>
+</html>

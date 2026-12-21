@@ -20,3 +20,8 @@ desktop.ini
 *.bak
 *.bak-*
 *.orig
+
+# 蓝牙上位机运行记录及 Python 缓存
+tools/bluetooth_viewer/recordings/
+__pycache__/
+*.pyc

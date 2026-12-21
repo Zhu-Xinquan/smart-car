@@ -2,6 +2,9 @@
 
 #include "isr_config.h"
 #include "isr.h"
+#include "control.h"
+#include "menu.h"
+#include "imgtx.h"
 
 /* 对于TC系列默认是不支持中断嵌套的，希望支持中断嵌套需要在中断内使用 interrupt_global_enable(0); 来开启中断嵌套 */
 IFX_INTERRUPT(cc60_pit_ch0_isr, 0, CCU6_0_CH0_ISR_PRIORITY)
@@ -9,9 +12,10 @@ IFX_INTERRUPT(cc60_pit_ch0_isr, 0, CCU6_0_CH0_ISR_PRIORITY)
     interrupt_global_enable(0);                     // 开启中断嵌套
     pit_clear_flag(CCU60_CH0);
 
-    /* 1ms tick: scan the five keys and latch their press events (code/menu.h). */
-    key_scanner();
-    menu_key_scan();
+    /* 1ms 控制节拍（见 control.h 的 CONTROL_PIT_PERIOD_MS）；
+     * 每个已发布的相机帧只应用一次控制帧；长直道方波换相时，
+     * 空闲节拍只重算电机占空比（舵机保持上一帧输出）。 */
+    control_pit_tick();
 }
 
 
@@ -19,10 +23,9 @@ IFX_INTERRUPT(cc60_pit_ch1_isr, 0, CCU6_0_CH1_ISR_PRIORITY)
 {
     interrupt_global_enable(0);                     // 开启中断嵌套
     pit_clear_flag(CCU60_CH1);
-
-
-
-
+    /* Key sampling stays on CPU0, on its own 1ms timer as in the reference. */
+    key_scanner();
+    menu_key_scan();
 }
 
 IFX_INTERRUPT(cc61_pit_ch0_isr, 0, CCU6_1_CH0_ISR_PRIORITY)
@@ -154,22 +157,23 @@ IFX_INTERRUPT(uart1_rx_isr, 0, UART1_RX_INT_PRIO)
     camera_uart_handler();                          // 摄像头参数配置统一回调函数
 }
 
-// 串口2默认连接到无线转串口模块
+/* UART2 图传：低优先级 TX 只按可用 FIFO 空位发送，不压住相机和 1ms 控制中断。
+ * RX/ER 只保留 uart_init() 的过渡入口，图传运行时不启用这两个源。 */
 IFX_INTERRUPT(uart2_tx_isr, 0, UART2_TX_INT_PRIO)
 {
-    interrupt_global_enable(0);                     // 开启中断嵌套
-
-
-
+    interrupt_global_enable(0);
+    imgtx_tx_isr();
 }
 
 IFX_INTERRUPT(uart2_rx_isr, 0, UART2_RX_INT_PRIO)
 {
-    interrupt_global_enable(0);                     // 开启中断嵌套
-    wireless_module_uart_handler();                 // 无线模块统一回调函数
+    interrupt_global_enable(0);
+}
 
-
-
+IFX_INTERRUPT(uart2_er_isr, 0, UART2_ER_INT_PRIO)
+{
+    interrupt_global_enable(0);
+    IfxAsclin_Asc_isrError(&uart2_handle);
 }
 // 串口3默认连接到GPS定位模块
 IFX_INTERRUPT(uart3_tx_isr, 0, UART3_TX_INT_PRIO)
@@ -199,11 +203,6 @@ IFX_INTERRUPT(uart1_er_isr, 0, UART1_ER_INT_PRIO)
 {
     interrupt_global_enable(0);                     // 开启中断嵌套
     IfxAsclin_Asc_isrError(&uart1_handle);
-}
-IFX_INTERRUPT(uart2_er_isr, 0, UART2_ER_INT_PRIO)
-{
-    interrupt_global_enable(0);                     // 开启中断嵌套
-    IfxAsclin_Asc_isrError(&uart2_handle);
 }
 IFX_INTERRUPT(uart3_er_isr, 0, UART3_ER_INT_PRIO)
 {

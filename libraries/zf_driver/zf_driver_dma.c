@@ -55,6 +55,11 @@ IFX_ALIGN(256) DMA_LINK dma_link_list;
 
 #endif
 #pragma section all restore
+
+/* Per-channel descriptor geometry, needed to restart a frame chain at another
+ * destination buffer without rebuilding the whole chain. */
+static uint8  dma_frame_list_num[10];
+static uint32 dma_frame_list_chunk[10];
 //-------------------------------------------------------------------------------------------------------------------
 // 函数简介      dma初始化
 // 参数说明      dma_ch              选择DMA通道
@@ -67,7 +72,7 @@ IFX_ALIGN(256) DMA_LINK dma_link_list;
 // 使用示例      dma_init(MT9V03X_DMA_CH, MT9V03X_DATA_ADD, mt9v03x_image[0], MT9V03X_PCLK_PIN, EXTI_TRIGGER_RISING, MT9V03X_IMAGE_SIZE);
 // 备注信息
 //-------------------------------------------------------------------------------------------------------------------
-uint8 dma_init (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_addr, exti_pin_enum exti_pin, exti_trigger_enum trigger, uint32 dma_count)
+static uint8 dma_init_config (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_addr, exti_pin_enum exti_pin, exti_trigger_enum trigger, uint32 dma_count, uint8 frame_mode)
 {
     IfxDma_Dma_Channel dmaChn;
 
@@ -108,6 +113,9 @@ uint8 dma_init (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_
     }
 
 
+    dma_frame_list_num[dma_ch] = list_num;
+    dma_frame_list_chunk[dma_ch] = single_channel_dma_count;
+
     if(1 == list_num)
     {
         cfg.shadowControl               = IfxDma_ChannelShadow_none;
@@ -143,9 +151,17 @@ uint8 dma_init (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_
 
     cfg.transferCount                   = (uint16)single_channel_dma_count;
 
-    IfxDma_Dma_initChannel(&dmaChn, &cfg);
+    if(frame_mode)
+    {
+        /* Interrupt only at the end of a complete frame (or on a lost request). */
+        cfg.channelInterruptEnabled = (1 == list_num);
+        cfg.transactionRequestLostInterruptEnabled = TRUE;
+    }
 
-    if(1 < list_num)
+    IfxDma_Dma_initChannel(&dmaChn, &cfg);
+    dma_link_list.channel = dmaChn;
+
+    if(frame_mode || 1 < list_num)
     {
         i = 0;
         while(i < list_num)
@@ -159,9 +175,21 @@ uint8 dma_init (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_
             {
                 cfg.shadowAddress       = IFXCPU_GLB_ADDR_DSPR(IfxCpu_getCoreId(), (uint32)&dma_link_list.linked_list[i+1]);
             }
+            if(frame_mode)
+            {
+                /* The last transaction stops in hardware; it must never wrap
+                 * to the frame head while the completion ISR is pending. */
+                cfg.channelInterruptEnabled = (i == list_num - 1);
+                cfg.shadowControl = (i == list_num - 1) ?
+                    IfxDma_ChannelShadow_none : IfxDma_ChannelShadow_linkedList;
+                cfg.operationMode = (i == list_num - 1) ?
+                    IfxDma_ChannelOperationMode_single : IfxDma_ChannelOperationMode_continuous;
+                if(i == list_num - 1) cfg.shadowAddress = 0;
+            }
             cfg.transferCount           = (uint16)single_channel_dma_count;
 
             IfxDma_Dma_initLinkedListEntry((void *)&dma_link_list.linked_list[i], &cfg);
+            dma_link_list.linked_list[i].CHCSR.U = 0;
             i++;
         }
     }
@@ -169,6 +197,89 @@ uint8 dma_init (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_
     IfxDma_Dma_getSrcPointer(&dma_link_list.channel)->B.CLRR = 1;
 
     return list_num;
+}
+
+
+/* Legacy circular/single-transaction DMA, used by the other camera drivers. */
+uint8 dma_init (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_addr, exti_pin_enum exti_pin, exti_trigger_enum trigger, uint32 dma_count)
+{
+    return dma_init_config(dma_ch, source_addr, destination_addr, exti_pin, trigger, dma_count, FALSE);
+}
+
+/* Build a finite frame chain. Call dma_start_frame() at each VSYNC, on the
+ * same core that initialized the channel; this driver owns one descriptor list. */
+uint8 dma_init_frame (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_addr, exti_pin_enum exti_pin, exti_trigger_enum trigger, uint32 dma_count)
+{
+    return dma_init_config(dma_ch, source_addr, destination_addr, exti_pin, trigger, dma_count, TRUE);
+}
+
+void dma_start_frame (IfxDma_ChannelId dma_ch)
+{
+    Ifx_DMA_CH *channel = &MODULE_DMA.CH[dma_ch];
+    Ifx_DMA_CH *first = &dma_link_list.linked_list[0];
+
+    dma_disable(dma_ch);
+    IfxDma_resetChannel(&MODULE_DMA, dma_ch);
+    /* RST is asynchronous: never program a channel that is still resetting. */
+    while(!IfxDma_isChannelReset(&MODULE_DMA, dma_ch)) { }
+    clear_dma_flag(dma_ch);
+    IfxDma_clearChannelTransactionRequestLost(&MODULE_DMA, dma_ch);
+    IfxSrc_clearRequest(IfxDma_getSrcPointer(&MODULE_DMA, dma_ch));
+
+    /* Reload the frame head even when the previous capture was incomplete.
+     * Addresses, transfer count AND shadow mode must all restart together. */
+    channel->RDCRCR.U = first->RDCRCR.U;
+    channel->SDCRCR.U = first->SDCRCR.U;
+    channel->SADR.U = first->SADR.U;
+    channel->DADR.U = first->DADR.U;
+    channel->ADICR.U = first->ADICR.U;
+    channel->CHCFGR.U = first->CHCFGR.U;
+    channel->SHADR.U = first->SHADR.U;
+    channel->CHCSR.U = 0;
+    __dsync();
+    dma_enable(dma_ch);
+}
+
+/* Restart the frame chain with its destination moved to destination_addr.
+ * Used by the MT9V03X double buffer at every VSYNC: the descriptor list keeps
+ * its pending count and shadow mode, only the data addresses change. */
+void dma_start_frame_to (IfxDma_ChannelId dma_ch, uint8 *destination_addr)
+{
+    Ifx_DMA_CH *channel = &MODULE_DMA.CH[dma_ch];
+    Ifx_DMA_CH *first = &dma_link_list.linked_list[0];
+    uint8  list_num = dma_frame_list_num[dma_ch];
+    uint32 chunk = dma_frame_list_chunk[dma_ch];
+    uint8  i;
+
+    if((0 == list_num) || (0 == chunk)) return;
+
+    /* Stop the channel before touching descriptors it may still fetch. */
+    dma_disable(dma_ch);
+    IfxDma_resetChannel(&MODULE_DMA, dma_ch);
+    /* RST is asynchronous: never program a channel that is still resetting. */
+    while(!IfxDma_isChannelReset(&MODULE_DMA, dma_ch)) { }
+
+    for(i = 0; i < list_num; i++)
+    {
+        dma_link_list.linked_list[i].DADR.U =
+            IFXCPU_GLB_ADDR_DSPR(IfxCpu_getCoreId(),
+                                 destination_addr + chunk * i);
+    }
+
+    clear_dma_flag(dma_ch);
+    IfxDma_clearChannelTransactionRequestLost(&MODULE_DMA, dma_ch);
+    IfxSrc_clearRequest(IfxDma_getSrcPointer(&MODULE_DMA, dma_ch));
+
+    channel->RDCRCR.U = first->RDCRCR.U;
+    channel->SDCRCR.U = first->SDCRCR.U;
+    channel->SADR.U = first->SADR.U;
+    channel->DADR.U = first->DADR.U;
+    channel->ADICR.U = first->ADICR.U;
+    channel->CHCFGR.U = first->CHCFGR.U;
+    channel->SHADR.U = first->SHADR.U;
+    channel->CHCSR.U = 0;
+    __dsync();
+    dma_enable(dma_ch);
 }
 
 

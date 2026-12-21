@@ -1,50 +1,50 @@
 /*********************************************************************************************************************
-* TC264 Opensourec Library ¼´£¨TC264 ¿ªÔ´¿â£©ÊÇÒ»¸ö»ùÓÚ¹Ù·½ SDK ½Ó¿ÚµÄµÚÈý·½¿ªÔ´¿â
-* Copyright (c) 2022 SEEKFREE Öð·É¿Æ¼¼
+* TC264 Opensourec Library ï¿½ï¿½ï¿½ï¿½TC264 ï¿½ï¿½Ô´ï¿½â£©ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Ú¹Ù·ï¿½ SDK ï¿½Ó¿ÚµÄµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½
+* Copyright (c) 2022 SEEKFREE ï¿½ï¿½É¿Æ¼ï¿½
 *
-* ±¾ÎÄ¼þÊÇ TC264 ¿ªÔ´¿âµÄÒ»²¿·Ö
+* ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ TC264 ï¿½ï¿½Ô´ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½
 *
-* TC264 ¿ªÔ´¿â ÊÇÃâ·ÑÈí¼þ
-* Äú¿ÉÒÔ¸ù¾Ý×ÔÓÉÈí¼þ»ù½ð»á·¢²¼µÄ GPL£¨GNU General Public License£¬¼´ GNUÍ¨ÓÃ¹«¹²Ðí¿ÉÖ¤£©µÄÌõ¿î
-* ¼´ GPL µÄµÚ3°æ£¨¼´ GPL3.0£©»ò£¨ÄúÑ¡ÔñµÄ£©ÈÎºÎºóÀ´µÄ°æ±¾£¬ÖØÐÂ·¢²¼ºÍ/»òÐÞ¸ÄËü
+* TC264 ï¿½ï¿½Ô´ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+* ï¿½ï¿½ï¿½ï¿½ï¿½Ô¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½á·¢ï¿½ï¿½ï¿½ï¿½ GPLï¿½ï¿½GNU General Public Licenseï¿½ï¿½ï¿½ï¿½ GNUÍ¨ï¿½Ã¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¤ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+* ï¿½ï¿½ GPL ï¿½Äµï¿½3ï¿½æ£¨ï¿½ï¿½ GPL3.0ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½Ä£ï¿½ï¿½ÎºÎºï¿½ï¿½ï¿½ï¿½Ä°æ±¾ï¿½ï¿½ï¿½ï¿½ï¿½Â·ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½Þ¸ï¿½ï¿½ï¿½
 *
-* ±¾¿ªÔ´¿âµÄ·¢²¼ÊÇÏ£ÍûËüÄÜ·¢»Ó×÷ÓÃ£¬µ«²¢Î´¶ÔÆä×÷ÈÎºÎµÄ±£Ö¤
-* ÉõÖÁÃ»ÓÐÒþº¬µÄÊÊÏúÐÔ»òÊÊºÏÌØ¶¨ÓÃÍ¾µÄ±£Ö¤
-* ¸ü¶àÏ¸½ÚÇë²Î¼û GPL
+* ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½Ï£ï¿½ï¿½ï¿½ï¿½ï¿½Ü·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½Î´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎºÎµÄ±ï¿½Ö¤
+* ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô»ï¿½ï¿½Êºï¿½ï¿½Ø¶ï¿½ï¿½ï¿½Í¾ï¿½Ä±ï¿½Ö¤
+* ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½ï¿½ï¿½ï¿½Î¼ï¿½ GPL
 *
-* ÄúÓ¦¸ÃÔÚÊÕµ½±¾¿ªÔ´¿âµÄÍ¬Ê±ÊÕµ½Ò»·Ý GPL µÄ¸±±¾
-* Èç¹ûÃ»ÓÐ£¬Çë²ÎÔÄ<https://www.gnu.org/licenses/>
+* ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½Í¬Ê±ï¿½Õµï¿½Ò»ï¿½ï¿½ GPL ï¿½Ä¸ï¿½ï¿½ï¿½
+* ï¿½ï¿½ï¿½Ã»ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½<https://www.gnu.org/licenses/>
 *
-* ¶îÍâ×¢Ã÷£º
-* ±¾¿ªÔ´¿âÊ¹ÓÃ GPL3.0 ¿ªÔ´Ðí¿ÉÖ¤Ð­Òé ÒÔÉÏÐí¿ÉÉêÃ÷ÎªÒëÎÄ°æ±¾
-* Ðí¿ÉÉêÃ÷Ó¢ÎÄ°æÔÚ libraries/doc ÎÄ¼þ¼ÐÏÂµÄ GPL3_permission_statement.txt ÎÄ¼þÖÐ
-* Ðí¿ÉÖ¤¸±±¾ÔÚ libraries ÎÄ¼þ¼ÐÏÂ ¼´¸ÃÎÄ¼þ¼ÐÏÂµÄ LICENSE ÎÄ¼þ
-* »¶Ó­¸÷Î»Ê¹ÓÃ²¢´«²¥±¾³ÌÐò µ«ÐÞ¸ÄÄÚÈÝÊ±±ØÐë±£ÁôÖð·É¿Æ¼¼µÄ°æÈ¨ÉùÃ÷£¨¼´±¾ÉùÃ÷£©
+* ï¿½ï¿½ï¿½ï¿½×¢ï¿½ï¿½ï¿½ï¿½
+* ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½Ê¹ï¿½ï¿½ GPL3.0 ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½Ö¤Ð­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½Ä°æ±¾
+* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¢ï¿½Ä°ï¿½ï¿½ï¿½ libraries/doc ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Âµï¿½ GPL3_permission_statement.txt ï¿½Ä¼ï¿½ï¿½ï¿½
+* ï¿½ï¿½ï¿½ï¿½Ö¤ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ libraries ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½Âµï¿½ LICENSE ï¿½Ä¼ï¿½
+* ï¿½ï¿½Ó­ï¿½ï¿½Î»Ê¹ï¿½Ã²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Þ¸ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ë±£ï¿½ï¿½ï¿½ï¿½É¿Æ¼ï¿½ï¿½Ä°ï¿½È¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 *
-* ÎÄ¼þÃû³Æ          zf_device_mt9v03x
-* ¹«Ë¾Ãû³Æ          ³É¶¼Öð·É¿Æ¼¼ÓÐÏÞ¹«Ë¾
-* °æ±¾ÐÅÏ¢          ²é¿´ libraries/doc ÎÄ¼þ¼ÐÄÚ version ÎÄ¼þ °æ±¾ËµÃ÷
-* ¿ª·¢»·¾³          ADS v1.10.2
-* ÊÊÓÃÆ½Ì¨          TC264D
-* µêÆÌÁ´½Ó          https://seekfree.taobao.com/
+* ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½          zf_device_mt9v03x
+* ï¿½ï¿½Ë¾ï¿½ï¿½ï¿½ï¿½          ï¿½É¶ï¿½ï¿½ï¿½É¿Æ¼ï¿½ï¿½ï¿½ï¿½Þ¹ï¿½Ë¾
+* ï¿½æ±¾ï¿½ï¿½Ï¢          ï¿½é¿´ libraries/doc ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ version ï¿½Ä¼ï¿½ ï¿½æ±¾Ëµï¿½ï¿½
+* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½          ADS v1.10.2
+* ï¿½ï¿½ï¿½ï¿½Æ½Ì¨          TC264D
+* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½          https://seekfree.taobao.com/
 *
-* ÐÞ¸Ä¼ÇÂ¼
-* ÈÕÆÚ              ×÷Õß                ±¸×¢
+* ï¿½Þ¸Ä¼ï¿½Â¼
+* ï¿½ï¿½ï¿½ï¿½              ï¿½ï¿½ï¿½ï¿½                ï¿½ï¿½×¢
 * 2022-09-15       pudding            first version
-* 2023-04-28       pudding            Ôö¼ÓÖÐÎÄ×¢ÊÍËµÃ÷
+* 2023-04-28       pudding            ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×¢ï¿½ï¿½Ëµï¿½ï¿½
 ********************************************************************************************************************/
 /*********************************************************************************************************************
-* ½ÓÏß¶¨Òå£º
+* ï¿½ï¿½ï¿½ß¶ï¿½ï¿½å£º
 *                  ------------------------------------
-*                  Ä£¿é¹Ü½Å             µ¥Æ¬»ú¹Ü½Å
-*                  TXD                ²é¿´ zf_device_mt9v03x.h ÖÐ MT9V03X_COF_UART_TX ºê¶¨Òå
-*                  RXD                ²é¿´ zf_device_mt9v03x.h ÖÐ MT9V03X_COF_UART_RX ºê¶¨Òå
-*                  PCLK               ²é¿´ zf_device_mt9v03x.h ÖÐ MT9V03X_PCLK_PIN ºê¶¨Òå
-*                  VSY                ²é¿´ zf_device_mt9v03x.h ÖÐ MT9V03X_VSYNC_PIN ºê¶¨Òå
-*                  D0-D7              ²é¿´ zf_device_mt9v03x.h ÖÐ MT9V03X_DATA_PIN ºê¶¨Òå ´Ó¸Ã¶¨Òå¿ªÊ¼µÄÁ¬Ðø°Ë¸öÒý½Å
-*                  VCC                3.3VµçÔ´
-*                  GND                µçÔ´µØ
-*                  ÆäÓàÒý½ÅÐü¿Õ
+*                  Ä£ï¿½ï¿½Ü½ï¿½             ï¿½ï¿½Æ¬ï¿½ï¿½ï¿½Ü½ï¿½
+*                  TXD                ï¿½é¿´ zf_device_mt9v03x.h ï¿½ï¿½ MT9V03X_COF_UART_TX ï¿½ê¶¨ï¿½ï¿½
+*                  RXD                ï¿½é¿´ zf_device_mt9v03x.h ï¿½ï¿½ MT9V03X_COF_UART_RX ï¿½ê¶¨ï¿½ï¿½
+*                  PCLK               ï¿½é¿´ zf_device_mt9v03x.h ï¿½ï¿½ MT9V03X_PCLK_PIN ï¿½ê¶¨ï¿½ï¿½
+*                  VSY                ï¿½é¿´ zf_device_mt9v03x.h ï¿½ï¿½ MT9V03X_VSYNC_PIN ï¿½ê¶¨ï¿½ï¿½
+*                  D0-D7              ï¿½é¿´ zf_device_mt9v03x.h ï¿½ï¿½ MT9V03X_DATA_PIN ï¿½ê¶¨ï¿½ï¿½ ï¿½Ó¸Ã¶ï¿½ï¿½å¿ªÊ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¸ï¿½ï¿½ï¿½ï¿½ï¿½
+*                  VCC                3.3Vï¿½ï¿½Ô´
+*                  GND                ï¿½ï¿½Ô´ï¿½ï¿½
+*                  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 *                  ------------------------------------
 ********************************************************************************************************************/
 
@@ -61,55 +61,66 @@
 #include "zf_device_config.h"
 #include "zf_device_mt9v03x.h"
 
-vuint8  mt9v03x_finish_flag = 0;                            // Ò»³¡Í¼Ïñ²É¼¯Íê³É±êÖ¾Î»
-IFX_ALIGN(4) uint8  mt9v03x_image[MT9V03X_H][MT9V03X_W];    // ±ØÐë4×Ö½Ú¶ÔÆë
+vuint8  mt9v03x_finish_flag = 0;                            // Ò»ï¿½ï¿½Í¼ï¿½ï¿½É¼ï¿½ï¿½ï¿½É±ï¿½Ö¾Î»
+#define MT9V03X_BUF_NONE    (0xFF)
+#define MT9V03X_BUFFERS     (2)
 
-static  m9v03x_type_enum mt9v03x_type;                      // ¶¨ÒåÉãÏñÍ·ÀàÐÍ
-static  uint16    mt9v03x_version = 0x00;                   // ¶¨ÒåÉãÏñÍ·°æ±¾ºÅ
+/* Double buffer: DMA captures into one buffer while the CPU reads the other. */
+IFX_ALIGN(4) uint8  mt9v03x_buffer[MT9V03X_BUFFERS][MT9V03X_H][MT9V03X_W];
+uint8 (*mt9v03x_image)[MT9V03X_W] = mt9v03x_buffer[0];    // ï¿½ï¿½ï¿½ï¿½4ï¿½Ö½Ú¶ï¿½ï¿½ï¿½
+
+static  m9v03x_type_enum mt9v03x_type;                      // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½ï¿½ï¿½
+static  uint16    mt9v03x_version = 0x00;                   // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½æ±¾ï¿½ï¿½
 
 
-int16   timeout = MT9V03X_INIT_TIMEOUT;                     // ¶¨Òå³¬Ê±Òç³öÊ±³¤
+int16   timeout = MT9V03X_INIT_TIMEOUT;                     // ï¿½ï¿½ï¿½å³¬Ê±ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
 
-uint8   mt9v03x_lost_flag = 1;                              // Í¼Ïñ¶ªÊ§±êÖ¾Î»
-uint8   mt9v03x_dma_int_num;                                // µ±Ç°DMAÖÐ¶Ï´ÎÊý
-uint8   mt9v03x_dma_init_flag;                              // ÊÇ·ñÐèÒªÖØÐÂ³õÊ¼»¯
-uint8   mt9v03x_link_list_num;
+uint8   mt9v03x_lost_flag = 1;                              // Í¼ï¿½ï¿½Ê§ï¿½ï¿½Ö¾Î»
+/* Capture ownership is independent of the application completion flag.
+ * Two buffers: DMA writes capture_idx, CPU1 reads use_idx, and ready_idx is a
+ * complete frame waiting for CPU0 to take it. A buffer may be reused only when
+ * it is neither ready nor in use, so DMA never overwrites the frame CPU1 reads. */
+static vuint8 mt9v03x_capture_active = 0;
+static vuint8 mt9v03x_capture_idx = MT9V03X_BUF_NONE;
+static vuint8 mt9v03x_ready_idx   = MT9V03X_BUF_NONE;
+static vuint8 mt9v03x_use_idx     = MT9V03X_BUF_NONE;
+vuint32 mt9v03x_drop_count = 0;             /* completed frames replaced unread */
 
-// ÐèÒªÅäÖÃµ½ÉãÏñÍ·µÄÊý¾Ý ²»ÔÊÐíÔÚÕâÐÞ¸Ä²ÎÊý
+// ï¿½ï¿½Òªï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸Ä²ï¿½ï¿½ï¿½
 static int16 mt9v03x_set_confing_buffer[MT9V03X_CONFIG_FINISH][2]=
 {
-    {MT9V03X_INIT,              0},                                             // ÉãÏñÍ·¿ªÊ¼³õÊ¼»¯
-    {MT9V03X_AUTO_EXP,          MT9V03X_AUTO_EXP_DEF},                          // ×Ô¶¯ÆØ¹âÉèÖÃ   ·¶Î§1-63 0Îª¹Ø±Õ Èç¹û×Ô¶¯ÆØ¹â¿ªÆô  EXP_TIMEÃüÁîÉèÖÃµÄÊý¾Ý½«»á±äÎª×î´óÆØ¹âÊ±¼ä£¬Ò²¾ÍÊÇ×Ô¶¯ÆØ¹âÊ±¼äµÄÉÏÏÞ
-    {MT9V03X_EXP_TIME,          MT9V03X_EXP_TIME_DEF},                          // ÆØ¹âÊ±¼ä      ÉãÏñÍ·ÊÕµ½ºó»á×Ô¶¯¼ÆËã³ö×î´óÆØ¹âÊ±¼ä£¬Èç¹ûÉèÖÃ¹ý´óÔòÉèÖÃÎª¼ÆËã³öÀ´µÄ×î´óÆØ¹âÖµ
-    {MT9V03X_FPS,               MT9V03X_FPS_DEF},                               // Í¼ÏñÖ¡ÂÊ      ÉãÏñÍ·ÊÕµ½ºó»á×Ô¶¯¼ÆËã³ö×î´óFPS£¬Èç¹û¹ý´óÔòÉèÖÃÎª¼ÆËã³öÀ´µÄ×î´óFPS
-    {MT9V03X_SET_COL,           MT9V03X_W},                                     // Í¼ÏñÁÐÊýÁ¿    ·¶Î§1-752
-    {MT9V03X_SET_ROW,           MT9V03X_H},                                     // Í¼ÏñÐÐÊýÁ¿    ·¶Î§1-480
-    {MT9V03X_LR_OFFSET,         MT9V03X_LR_OFFSET_DEF},                         // Í¼Ïñ×óÓÒÆ«ÒÆÁ¿  ÕýÖµ ÓÒÆ«ÒÆ   ¸ºÖµ ×óÆ«ÒÆ  ÁÐÎª188 376 752Ê±ÎÞ·¨ÉèÖÃÆ«ÒÆ    ÉãÏñÍ·ÊÕÆ«ÒÆÊý¾Ýºó»á×Ô¶¯¼ÆËã×î´óÆ«ÒÆ£¬Èç¹û³¬³öÔòÉèÖÃ¼ÆËã³öÀ´µÄ×î´óÆ«ÒÆ
-    {MT9V03X_UD_OFFSET,         MT9V03X_UD_OFFSET_DEF},                         // Í¼ÏñÉÏÏÂÆ«ÒÆÁ¿  ÕýÖµ ÉÏÆ«ÒÆ   ¸ºÖµ ÏÂÆ«ÒÆ  ÐÐÎª120 240 480Ê±ÎÞ·¨ÉèÖÃÆ«ÒÆ    ÉãÏñÍ·ÊÕÆ«ÒÆÊý¾Ýºó»á×Ô¶¯¼ÆËã×î´óÆ«ÒÆ£¬Èç¹û³¬³öÔòÉèÖÃ¼ÆËã³öÀ´µÄ×î´óÆ«ÒÆ
-    {MT9V03X_GAIN,              MT9V03X_GAIN_DEF},                              // Í¼ÏñÔöÒæ      ·¶Î§16-64     ÔöÒæ¿ÉÒÔÔÚÆØ¹âÊ±¼ä¹Ì¶¨µÄÇé¿öÏÂ¸Ä±äÍ¼ÏñÁÁ°µ³Ì¶È
-    {MT9V03X_PCLK_MODE,         MT9V03X_PCLK_MODE_DEF},                         // ÏñËØÊ±ÖÓÄ£Ê½   ½ö×Ü×ê·çMT9V034 V2.0ÒÔ¼°ÒÔÉÏ°æ±¾Ö§³Ö¸ÃÃüÁî
+    {MT9V03X_INIT,              0},                                             // ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½Ê¼ï¿½ï¿½Ê¼ï¿½ï¿½
+    {MT9V03X_AUTO_EXP,          MT9V03X_AUTO_EXP_DEF},                          // ï¿½Ô¶ï¿½ï¿½Ø¹ï¿½ï¿½ï¿½ï¿½ï¿½   ï¿½ï¿½Î§1-63 0Îªï¿½Ø±ï¿½ ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½Ø¹â¿ªï¿½ï¿½  EXP_TIMEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½Ý½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½Ø¹ï¿½Ê±ï¿½ä£¬Ò²ï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½Ø¹ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    {MT9V03X_EXP_TIME,          MT9V03X_EXP_TIME_DEF},                          // ï¿½Ø¹ï¿½Ê±ï¿½ï¿½      ï¿½ï¿½ï¿½ï¿½Í·ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¹ï¿½Ê±ï¿½ä£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¹ï¿½Öµ
+    {MT9V03X_FPS,               MT9V03X_FPS_DEF},                               // Í¼ï¿½ï¿½Ö¡ï¿½ï¿½      ï¿½ï¿½ï¿½ï¿½Í·ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FPSï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FPS
+    {MT9V03X_SET_COL,           MT9V03X_W},                                     // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½    ï¿½ï¿½Î§1-752
+    {MT9V03X_SET_ROW,           MT9V03X_H},                                     // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½    ï¿½ï¿½Î§1-480
+    {MT9V03X_LR_OFFSET,         MT9V03X_LR_OFFSET_DEF},                         // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½  ï¿½ï¿½Öµ ï¿½ï¿½Æ«ï¿½ï¿½   ï¿½ï¿½Öµ ï¿½ï¿½Æ«ï¿½ï¿½  ï¿½ï¿½Îª188 376 752Ê±ï¿½Þ·ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½    ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½ï¿½Ýºï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½Æ£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½
+    {MT9V03X_UD_OFFSET,         MT9V03X_UD_OFFSET_DEF},                         // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½  ï¿½ï¿½Öµ ï¿½ï¿½Æ«ï¿½ï¿½   ï¿½ï¿½Öµ ï¿½ï¿½Æ«ï¿½ï¿½  ï¿½ï¿½Îª120 240 480Ê±ï¿½Þ·ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½    ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½ï¿½Ýºï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½Æ£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½
+    {MT9V03X_GAIN,              MT9V03X_GAIN_DEF},                              // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½      ï¿½ï¿½Î§16-64     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¹ï¿½Ê±ï¿½ï¿½Ì¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â¸Ä±ï¿½Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¶ï¿½
+    {MT9V03X_PCLK_MODE,         MT9V03X_PCLK_MODE_DEF},                         // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Ä£Ê½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½MT9V034 V2.0ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½Ï°æ±¾Ö§ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½
 };
 
-// ´ÓÉãÏñÍ·ÄÚ²¿»ñÈ¡µ½µÄÅäÖÃÊý¾Ý ²»ÔÊÐíÔÚÕâÐÞ¸Ä²ÎÊý
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ú²ï¿½ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Þ¸Ä²ï¿½ï¿½ï¿½
 static int16 mt9v03x_get_confing_buffer[MT9V03X_CONFIG_FINISH - 1][2]=
 {
-    {MT9V03X_AUTO_EXP,          0},                                             // ×Ô¶¯ÆØ¹âÉèÖÃ
-    {MT9V03X_EXP_TIME,          0},                                             // ÆØ¹âÊ±¼ä
-    {MT9V03X_FPS,               0},                                             // Í¼ÏñÖ¡ÂÊ
-    {MT9V03X_SET_COL,           0},                                             // Í¼ÏñÁÐÊýÁ¿
-    {MT9V03X_SET_ROW,           0},                                             // Í¼ÏñÐÐÊýÁ¿
-    {MT9V03X_LR_OFFSET,         0},                                             // Í¼Ïñ×óÓÒÆ«ÒÆÁ¿
-    {MT9V03X_UD_OFFSET,         0},                                             // Í¼ÏñÉÏÏÂÆ«ÒÆÁ¿
-    {MT9V03X_GAIN,              0},                                             // Í¼ÏñÔöÒæ
-    {MT9V03X_PCLK_MODE,         0},                                             // ÏñËØÊ±ÖÓÄ£Ê½ÃüÁî PCLKÄ£Ê½ < ½ö×Ü×ê·ç MT9V034 V1.5 ÒÔ¼°ÒÔÉÏ°æ±¾Ö§³Ö¸ÃÃüÁî >
+    {MT9V03X_AUTO_EXP,          0},                                             // ï¿½Ô¶ï¿½ï¿½Ø¹ï¿½ï¿½ï¿½ï¿½ï¿½
+    {MT9V03X_EXP_TIME,          0},                                             // ï¿½Ø¹ï¿½Ê±ï¿½ï¿½
+    {MT9V03X_FPS,               0},                                             // Í¼ï¿½ï¿½Ö¡ï¿½ï¿½
+    {MT9V03X_SET_COL,           0},                                             // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    {MT9V03X_SET_ROW,           0},                                             // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    {MT9V03X_LR_OFFSET,         0},                                             // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½
+    {MT9V03X_UD_OFFSET,         0},                                             // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½
+    {MT9V03X_GAIN,              0},                                             // Í¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    {MT9V03X_PCLK_MODE,         0},                                             // ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½Ä£Ê½ï¿½ï¿½ï¿½ï¿½ PCLKÄ£Ê½ < ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ MT9V034 V1.5 ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½Ï°æ±¾Ö§ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ >
 };
 
 //-------------------------------------------------------------------------------------------------------------------
-// º¯Êý¼ò½é     ÅäÖÃÉãÏñÍ·ÄÚ²¿ÅäÖÃÐÅÏ¢
-// ²ÎÊýËµÃ÷     buff            ·¢ËÍÅäÖÃÐÅÏ¢µÄµØÖ·
-// ·µ»Ø²ÎÊý     uint8           1-Ê§°Ü 0-³É¹¦
-// Ê¹ÓÃÊ¾Àý     mt9v03x_set_config(mt9v03x_set_confing_buffer);
-// ±¸×¢ÐÅÏ¢     ÄÚ²¿µ÷ÓÃ
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
+// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     buff            ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½Äµï¿½Ö·
+// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     uint8           1-Ê§ï¿½ï¿½ 0-ï¿½É¹ï¿½
+// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½     mt9v03x_set_config(mt9v03x_set_confing_buffer);
+// ï¿½ï¿½×¢ï¿½ï¿½Ï¢     ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½
 //-------------------------------------------------------------------------------------------------------------------
 static uint8 mt9v03x_set_config (int16 buff[MT9V03X_CONFIG_FINISH][2])
 {
@@ -125,8 +136,8 @@ static uint8 mt9v03x_set_config (int16 buff[MT9V03X_CONFIG_FINISH][2])
         case 0x0230:    loop_count = MT9V03X_PCLK_MODE;  break;
         default:        loop_count = MT9V03X_GAIN;       break;
     }
-    // ÉèÖÃ²ÎÊý  ¾ßÌåÇë²Î¿´ÎÊÌâ½õ¼¯ÊÖ²á
-    // ¿ªÊ¼ÅäÖÃÉãÏñÍ·²¢ÖØÐÂ³õÊ¼»¯
+    // ï¿½ï¿½ï¿½Ã²ï¿½ï¿½ï¿½  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½
+    // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½ï¿½ï¿½ï¿½Â³ï¿½Ê¼ï¿½ï¿½
     for(; MT9V03X_SET_DATA > loop_count; loop_count --)
     {
         uart_buffer[0] = 0xA5;
@@ -153,17 +164,17 @@ static uint8 mt9v03x_set_config (int16 buff[MT9V03X_CONFIG_FINISH][2])
         }
         system_delay_ms(1);
     }while(MT9V03X_INIT_TIMEOUT > timeout_count ++);
-    // ÒÔÉÏ²¿·Ö¶ÔÉãÏñÍ·ÅäÖÃµÄÊý¾ÝÈ«²¿¶¼»á±£´æÔÚÉãÏñÍ·ÉÏ51µ¥Æ¬»úµÄeepromÖÐ
-    // ÀûÓÃset_exposure_timeº¯Êýµ¥¶ÀÅäÖÃµÄÆØ¹âÊý¾Ý²»´æ´¢ÔÚeepromÖÐ
+    // ï¿½ï¿½ï¿½Ï²ï¿½ï¿½Ö¶ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½È«ï¿½ï¿½ï¿½ï¿½ï¿½á±£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½51ï¿½ï¿½Æ¬ï¿½ï¿½ï¿½ï¿½eepromï¿½ï¿½
+    // ï¿½ï¿½ï¿½ï¿½set_exposure_timeï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½Ø¹ï¿½ï¿½ï¿½ï¿½Ý²ï¿½ï¿½æ´¢ï¿½ï¿½eepromï¿½ï¿½
     return return_state;
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-// º¯Êý¼ò½é     »ñÈ¡ÉãÏñÍ·ÄÚ²¿ÅäÖÃÐÅÏ¢
-// ²ÎÊýËµÃ÷     buff            ½ÓÊÕÅäÖÃÐÅÏ¢µÄµØÖ·
-// ·µ»Ø²ÎÊý     uint8           1-Ê§°Ü 0-³É¹¦
-// Ê¹ÓÃÊ¾Àý     mt9v03x_get_config(mt9v03x_get_confing_buffer);
-// ±¸×¢ÐÅÏ¢     ÄÚ²¿µ÷ÓÃ
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
+// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     buff            ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½Äµï¿½Ö·
+// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     uint8           1-Ê§ï¿½ï¿½ 0-ï¿½É¹ï¿½
+// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½     mt9v03x_get_config(mt9v03x_get_confing_buffer);
+// ï¿½ï¿½×¢ï¿½ï¿½Ï¢     ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½
 //-------------------------------------------------------------------------------------------------------------------
 static uint8 mt9v03x_get_config (int16 buff[MT9V03X_CONFIG_FINISH - 1][2])
 {
@@ -205,7 +216,7 @@ static uint8 mt9v03x_get_config (int16 buff[MT9V03X_CONFIG_FINISH - 1][2])
             }
             system_delay_ms(1);
         }while(MT9V03X_INIT_TIMEOUT > timeout_count ++);
-        if(MT9V03X_INIT_TIMEOUT < timeout_count)                                // ³¬Ê±
+        if(MT9V03X_INIT_TIMEOUT < timeout_count)                                // ï¿½ï¿½Ê±
         {
             return_state = 1;
             break;
@@ -216,10 +227,10 @@ static uint8 mt9v03x_get_config (int16 buff[MT9V03X_CONFIG_FINISH - 1][2])
 
 
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êý¼ò½é      MT9V03XÉãÏñÍ·´®¿ÚÍ¨ÐÅ»Øµ÷
-//  ²ÎÊýËµÃ÷      void
-//  ·µ»Ø²ÎÊý      void
-//  Ê¹ÓÃÊ¾Àý      mt9v03x_uart_callback();
+//  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½      MT9V03Xï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½ï¿½ï¿½Í¨ï¿½Å»Øµï¿½
+//  ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½      void
+//  ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½      void
+//  Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½      mt9v03x_uart_callback();
 //-------------------------------------------------------------------------------------------------------------------
 static void mt9v03x_uart_handler (void)
 {
@@ -233,76 +244,163 @@ static void mt9v03x_uart_handler (void)
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êý¼ò½é      MT9V03XÉãÏñÍ·³¡ÖÐ¶Ï
-//  ²ÎÊýËµÃ÷      void
-//  ·µ»Ø²ÎÊý      void
-//  Ê¹ÓÃÊ¾Àý      mt9v03x_vsync_handler();
+//  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½      MT9V03Xï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½ï¿½Ð¶ï¿½
+//  ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½      void
+//  ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½      void
+//  Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½      mt9v03x_vsync_handler();
 //-------------------------------------------------------------------------------------------------------------------
+/* Pick the buffer for the frame started by this VSYNC.
+ * Prefer a buffer that is neither waiting for CPU0 nor being read by CPU1.
+ * If both are busy, a complete frame that CPU0 has not taken may be replaced
+ * (newest frame wins); the buffer CPU1 is reading is never touched. */
+static uint8 mt9v03x_pick_capture_buffer(void)
+{
+    uint8 i;
+
+    for(i = 0; i < MT9V03X_BUFFERS; i++)
+    {
+        if((i != mt9v03x_ready_idx) && (i != mt9v03x_use_idx))
+            return i;
+    }
+
+    if(mt9v03x_ready_idx != MT9V03X_BUF_NONE)
+    {
+        uint8 idx = mt9v03x_ready_idx;
+        mt9v03x_ready_idx = MT9V03X_BUF_NONE;
+        mt9v03x_finish_flag = 0;
+        mt9v03x_drop_count++;
+        return idx;
+    }
+
+    return MT9V03X_BUF_NONE;
+}
+
 static void mt9v03x_vsync_handler(void)
 {
+    uint8 idx;
+
+    /* DMA has a higher interrupt priority. Keep channel reset/reload and
+     * buffer ownership atomic against a pending completion interrupt. */
+    boolean interrupt_state = disableInterrupts();
     exti_flag_clear(MT9V03X_VSYNC_PIN);
-    mt9v03x_dma_int_num = 0;
-    if(mt9v03x_dma_init_flag )
+
+    if(mt9v03x_capture_active)
     {
-        mt9v03x_dma_init_flag = 0;
-        IfxDma_resetChannel(&MODULE_DMA, MT9V03X_DMA_CH);
-        mt9v03x_link_list_num = dma_init(MT9V03X_DMA_CH,
-                                         MT9V03X_DATA_ADD,
-                                         mt9v03x_image[0],
-                                         MT9V03X_PCLK_PIN,
-                                         EXTI_TRIGGER_RISING,
-                                         MT9V03X_IMAGE_SIZE);           // Èç¹û³¬Æµµ½300M µ¹ÊýµÚ¶þ¸ö²ÎÊýÇëÉèÖÃÎªFALLING
-        dma_enable(MT9V03X_DMA_CH);
+        /* The frame armed at the previous VSYNC did not finish: drop it. */
+        mt9v03x_capture_active = 0;
+        mt9v03x_lost_flag = 1;
+    }
+    mt9v03x_capture_idx = MT9V03X_BUF_NONE;
+
+    idx = mt9v03x_pick_capture_buffer();
+    if(idx != MT9V03X_BUF_NONE)
+    {
+        mt9v03x_capture_idx = idx;
+        dma_start_frame_to(MT9V03X_DMA_CH, mt9v03x_buffer[idx][0]);
+        mt9v03x_capture_active = 1;
     }
     else
     {
-        if(1 == mt9v03x_link_list_num)
-        {
-            dma_set_destination(MT9V03X_DMA_CH, mt9v03x_image[0]);      // Ã»ÓÐ²ÉÓÃÁ´½Ó´«ÊäÄ£Ê½ ÖØÐÂÉèÖÃÄ¿µÄµØÖ·
-        }
-        dma_enable(MT9V03X_DMA_CH);
+        /* Both buffers belong to the consumer: skip this camera frame. */
+        dma_disable(MT9V03X_DMA_CH);
+        mt9v03x_drop_count++;
     }
-    mt9v03x_lost_flag = 1;
+
+    restoreInterrupts(interrupt_state);
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êý¼ò½é      MT9V03XÉãÏñÍ·DMAÍê³ÉÖÐ¶Ï
-//  ²ÎÊýËµÃ÷      void
-//  ·µ»Ø²ÎÊý      void
-//  Ê¹ÓÃÊ¾Àý      mt9v03x_dma_handler();
+//  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½      MT9V03Xï¿½ï¿½ï¿½ï¿½Í·DMAï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
+//  ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½      void
+//  ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½      void
+//  Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½      mt9v03x_dma_handler();
 //-------------------------------------------------------------------------------------------------------------------
 static void mt9v03x_dma_handler(void)
 {
-    clear_dma_flag(MT9V03X_DMA_CH);
+    uint8 idx;
 
-    if(IfxDma_getChannelTransactionRequestLost(&MODULE_DMA, MT9V03X_DMA_CH)) // Í¼Ïñ´íÎ»ÅÐ¶Ï
+    clear_dma_flag(MT9V03X_DMA_CH);
+    if(!mt9v03x_capture_active) return;
+
+    if(IfxDma_getChannelTransactionRequestLost(&MODULE_DMA, MT9V03X_DMA_CH))
     {
-        mt9v03x_finish_flag = 0;
         dma_disable(MT9V03X_DMA_CH);
+        mt9v03x_capture_active = 0;
+        mt9v03x_capture_idx = MT9V03X_BUF_NONE;
+        mt9v03x_lost_flag = 1;
         IfxDma_clearChannelTransactionRequestLost(&MODULE_DMA, MT9V03X_DMA_CH);
-        mt9v03x_dma_init_flag = 1;
+        /* The next VSYNC will reset the whole chain; never publish bad data. */
+        return;
     }
-    else
+
+    /* Only the final descriptor raises a completion interrupt. It has already
+     * stopped hardware requests, so delayed ISR service cannot overwrite data. */
+    dma_disable(MT9V03X_DMA_CH);
+    mt9v03x_capture_active = 0;
+    mt9v03x_lost_flag = 0;
+
+    idx = mt9v03x_capture_idx;
+    mt9v03x_capture_idx = MT9V03X_BUF_NONE;
+    if(idx == MT9V03X_BUF_NONE) return;
+
+    /* A frame CPU0 has not taken yet is replaced: the newest frame wins. */
+    if(mt9v03x_ready_idx != MT9V03X_BUF_NONE)
+        mt9v03x_drop_count++;
+
+    __dsync();
+    mt9v03x_ready_idx = idx;
+    __dsync();
+    mt9v03x_finish_flag = 1;
+}
+
+/* Take the newest complete frame (CPU0 only). Returns NULL when no frame is
+ * waiting, e.g. when VSYNC replaced it just before this call. Until
+ * mt9v03x_frame_release() is called, DMA never writes the returned buffer. */
+uint8 (*mt9v03x_frame_take(void))[MT9V03X_W]
+{
+    uint8 idx;
+    boolean interrupt_state = disableInterrupts();
+
+    idx = mt9v03x_ready_idx;
+    if((idx == MT9V03X_BUF_NONE) || (mt9v03x_use_idx != MT9V03X_BUF_NONE))
     {
-        mt9v03x_dma_int_num++;
-        if(mt9v03x_dma_int_num >= mt9v03x_link_list_num)
-        {
-            // ²É¼¯Íê³É
-            // Ò»¸±Í¼Ïñ´Ó²É¼¯¿ªÊ¼µ½²É¼¯½áÊøºÄÊ±3.8MS×óÓÒ(50FPS¡¢188*120·Ö±æÂÊ)
-            mt9v03x_dma_int_num = 0;
-            mt9v03x_lost_flag   = 0;
-            mt9v03x_finish_flag = 1;
-            dma_disable(MT9V03X_DMA_CH);
-        }
+        restoreInterrupts(interrupt_state);
+        return NULL;
     }
+
+    mt9v03x_ready_idx = MT9V03X_BUF_NONE;
+    mt9v03x_use_idx = idx;
+    mt9v03x_image = mt9v03x_buffer[idx];
+    mt9v03x_finish_flag = 0;
+    __dsync();
+    restoreInterrupts(interrupt_state);
+    return mt9v03x_image;
+}
+
+/* Release the buffer taken by mt9v03x_frame_take(). Call after CPU1 has
+ * finished reading the raw image (i.e. after track_frame_request() returns). */
+void mt9v03x_frame_release(void)
+{
+    boolean interrupt_state = disableInterrupts();
+    mt9v03x_use_idx = MT9V03X_BUF_NONE;
+    restoreInterrupts(interrupt_state);
+}
+
+/* Drop a complete frame CPU0 does not want (menu / parked). */
+void mt9v03x_frame_discard(void)
+{
+    boolean interrupt_state = disableInterrupts();
+    mt9v03x_ready_idx = MT9V03X_BUF_NONE;
+    mt9v03x_finish_flag = 0;
+    restoreInterrupts(interrupt_state);
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-// º¯Êý¼ò½é     »ñÈ¡ÉãÏñÍ·¹Ì¼þ°æ±¾
-// ²ÎÊýËµÃ÷     void
-// ·µ»Ø²ÎÊý     uint16          0-»ñÈ¡´íÎó N-°æ±¾ºÅ
-// Ê¹ÓÃÊ¾Àý     mt9v03x_get_version();                          // µ÷ÓÃ¸Ãº¯ÊýÇ°ÇëÏÈ³õÊ¼»¯´®¿Ú
-// ±¸×¢ÐÅÏ¢
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ì¼ï¿½ï¿½æ±¾
+// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     void
+// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     uint16          0-ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½ N-ï¿½æ±¾ï¿½ï¿½
+// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½     mt9v03x_get_version();                          // ï¿½ï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½È³ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+// ï¿½ï¿½×¢ï¿½ï¿½Ï¢
 //-------------------------------------------------------------------------------------------------------------------
 uint16 mt9v03x_get_version (void)
 {
@@ -334,13 +432,13 @@ uint16 mt9v03x_get_version (void)
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-// º¯Êý¼ò½é     µ¥¶ÀÉèÖÃÉãÏñÍ·ÆØ¹âÊ±¼ä
-// ²ÎÊýËµÃ÷     light           Éè¶¨ÆØ¹âÊ±¼ä
-// ·µ»Ø²ÎÊý     uint8           1-Ê§°Ü 0-³É¹¦
-// Ê¹ÓÃÊ¾Àý     mt9v03x_set_exposure_time(100);                 // µ÷ÓÃ¸Ãº¯ÊýÇ°ÇëÏÈ³õÊ¼»¯´®¿Ú
-// ±¸×¢ÐÅÏ¢     ÉèÖÃÆØ¹âÊ±¼äÔ½´óÍ¼ÏñÔ½ÁÁ
-//              ÉãÏñÍ·ÊÕµ½ºó»á¸ù¾Ý·Ö±æÂÊ¼°FPS¼ÆËã×î´óÆØ¹âÊ±¼äÈç¹ûÉèÖÃµÄÊý¾Ý¹ý´ó
-//              ÄÇÃ´ÉãÏñÍ·½«»áÉèÖÃÕâ¸ö×î´óÖµ
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ø¹ï¿½Ê±ï¿½ï¿½
+// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     light           ï¿½è¶¨ï¿½Ø¹ï¿½Ê±ï¿½ï¿½
+// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     uint8           1-Ê§ï¿½ï¿½ 0-ï¿½É¹ï¿½
+// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½     mt9v03x_set_exposure_time(100);                 // ï¿½ï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½È³ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+// ï¿½ï¿½×¢ï¿½ï¿½Ï¢     ï¿½ï¿½ï¿½ï¿½ï¿½Ø¹ï¿½Ê±ï¿½ï¿½Ô½ï¿½ï¿½Í¼ï¿½ï¿½Ô½ï¿½ï¿½
+//              ï¿½ï¿½ï¿½ï¿½Í·ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý·Ö±ï¿½ï¿½Ê¼ï¿½FPSï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¹ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½Ý¹ï¿½ï¿½ï¿½
+//              ï¿½ï¿½Ã´ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ
 //-------------------------------------------------------------------------------------------------------------------
 uint8 mt9v03x_set_exposure_time (uint16 light)
 {
@@ -385,12 +483,12 @@ uint8 mt9v03x_set_exposure_time (uint16 light)
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-// º¯Êý¼ò½é     ¶ÔÉãÏñÍ·ÄÚ²¿¼Ä´æÆ÷½øÐÐÐ´²Ù×÷
-// ²ÎÊýËµÃ÷     addr            ÉãÏñÍ·ÄÚ²¿¼Ä´æÆ÷µØÖ·
-// ²ÎÊýËµÃ÷     data            ÐèÒªÐ´ÈëµÄÊý¾Ý
-// ·µ»Ø²ÎÊý     uint8           1-Ê§°Ü 0-³É¹¦
-// Ê¹ÓÃÊ¾Àý     mt9v03x_set_reg(addr, data);                    // µ÷ÓÃ¸Ãº¯ÊýÇ°ÇëÏÈ³õÊ¼»¯´®¿Ú
-// ±¸×¢ÐÅÏ¢
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ú²ï¿½ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð´ï¿½ï¿½ï¿½ï¿½
+// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     addr            ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ú²ï¿½ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Ö·
+// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     data            ï¿½ï¿½ÒªÐ´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     uint8           1-Ê§ï¿½ï¿½ 0-ï¿½É¹ï¿½
+// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½     mt9v03x_set_reg(addr, data);                    // ï¿½ï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½È³ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+// ï¿½ï¿½×¢ï¿½ï¿½Ï¢
 //-------------------------------------------------------------------------------------------------------------------
 uint8 mt9v03x_set_reg (uint8 addr, uint16 data)
 {
@@ -443,11 +541,11 @@ uint8 mt9v03x_set_reg (uint8 addr, uint16 data)
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-// º¯Êý¼ò½é     MT9V03X ÉãÏñÍ·³õÊ¼»¯
-// ²ÎÊýËµÃ÷     void
-// ·µ»Ø²ÎÊý     uint8           1-Ê§°Ü 0-³É¹¦
-// Ê¹ÓÃÊ¾Àý     zf_log(mt9v03x_init(), "mt9v03x init error");
-// ±¸×¢ÐÅÏ¢
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½     MT9V03X ï¿½ï¿½ï¿½ï¿½Í·ï¿½ï¿½Ê¼ï¿½ï¿½
+// ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½     void
+// ï¿½ï¿½ï¿½Ø²ï¿½ï¿½ï¿½     uint8           1-Ê§ï¿½ï¿½ 0-ï¿½É¹ï¿½
+// Ê¹ï¿½ï¿½Ê¾ï¿½ï¿½     zf_log(mt9v03x_init(), "mt9v03x init error");
+// ï¿½ï¿½×¢ï¿½ï¿½Ï¢
 //-------------------------------------------------------------------------------------------------------------------
 uint8 mt9v03x_init (void)
 {
@@ -456,41 +554,41 @@ uint8 mt9v03x_init (void)
     do
     {
         system_delay_ms(200);
-        // Ê×ÏÈ³¢ÊÔSCCBÍ¨Ñ¶
+        // ï¿½ï¿½ï¿½È³ï¿½ï¿½ï¿½SCCBÍ¨Ñ¶
         mt9v03x_type = MT9V03X_SCCB;
         set_camera_type(CAMERA_GRAYSCALE, mt9v03x_vsync_handler, mt9v03x_dma_handler, NULL);
         soft_iic_init(&mt9v03x_iic_struct, 0, MT9V03X_COF_IIC_DELAY, MT9V03X_COF_IIC_SCL, MT9V03X_COF_IIC_SDA);
         if(mt9v03x_set_config_sccb(&mt9v03x_iic_struct, mt9v03x_set_confing_buffer))
         {
-            // SCCBÍ¨Ñ¶Ê§°Ü£¬³¢ÊÔ´®¿ÚÍ¨Ñ¶
+            // SCCBÍ¨Ñ¶Ê§ï¿½Ü£ï¿½ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½Í¨Ñ¶
             mt9v03x_type = MT9V03X_UART;
             set_camera_type(CAMERA_GRAYSCALE, mt9v03x_vsync_handler, mt9v03x_dma_handler, mt9v03x_uart_handler);
             camera_fifo_init();
 
-            // ³õÊ¼»»´®¿Ú ÅäÖÃÉãÏñÍ·
+            // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·
             uart_init(MT9V03X_COF_UART, MT9V03X_COF_BAUR, MT9V03X_COF_UART_RX, MT9V03X_COF_UART_TX);
             uart_rx_interrupt(MT9V03X_COF_UART, 1);
             fifo_clear(&camera_receiver_fifo);
-            // µÈ´ýÉãÏñÍ·ÉÏµç³õÊ¼»¯³É¹¦ ·½Ê½ÓÐÁ½ÖÖ£ºÑÓÊ±»òÕßÍ¨¹ý»ñÈ¡ÅäÖÃµÄ·½Ê½ ¶þÑ¡Ò»
-            // system_delay_ms(1000);                                               // ÑÓÊ±·½Ê½
+            // ï¿½È´ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ïµï¿½ï¿½Ê¼ï¿½ï¿½ï¿½É¹ï¿½ ï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½Ö£ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½È¡ï¿½ï¿½ï¿½ÃµÄ·ï¿½Ê½ ï¿½ï¿½Ñ¡Ò»
+            // system_delay_ms(1000);                                               // ï¿½ï¿½Ê±ï¿½ï¿½Ê½
 
             // if(mt9v03x_get_config(mt9v03x_get_confing_buffer))
             // {
-            //     // Èç¹û³ÌÐòÔÚÊä³öÁË¶ÏÑÔÐÅÏ¢ ²¢ÇÒÌáÊ¾³ö´íÎ»ÖÃÔÚÕâÀï
-            //     // ÄÇÃ´¾ÍÊÇ´®¿ÚÍ¨ÐÅ³ö´í²¢³¬Ê±ÍË³öÁË
-            //     // ¼ì²éÒ»ÏÂ½ÓÏßÓÐÃ»ÓÐÎÊÌâ Èç¹ûÃ»ÎÊÌâ¿ÉÄÜ¾ÍÊÇ»µÁË
+            //     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+            //     // ï¿½ï¿½Ã´ï¿½ï¿½ï¿½Ç´ï¿½ï¿½ï¿½Í¨ï¿½Å³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½Ë³ï¿½ï¿½ï¿½
+            //     // ï¿½ï¿½ï¿½Ò»ï¿½Â½ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¾ï¿½ï¿½Ç»ï¿½ï¿½ï¿½
             //     zf_log(0, "MT9V03X get config error.");
             //     set_camera_type(NO_CAMERE, NULL, NULL, NULL);
             //     return_state = 1;
             //     break;
             // }
-            mt9v03x_version = mt9v03x_get_version();                                // »ñÈ¡ÅäÖÃµÄ·½Ê½
+            mt9v03x_version = mt9v03x_get_version();                                // ï¿½ï¿½È¡ï¿½ï¿½ï¿½ÃµÄ·ï¿½Ê½
 
             if(mt9v03x_set_config(mt9v03x_set_confing_buffer))
             {
-                // Èç¹û³ÌÐòÔÚÊä³öÁË¶ÏÑÔÐÅÏ¢ ²¢ÇÒÌáÊ¾³ö´íÎ»ÖÃÔÚÕâÀï
-                // ÄÇÃ´¾ÍÊÇ´®¿ÚÍ¨ÐÅ³ö´í²¢³¬Ê±ÍË³öÁË
-                // ¼ì²éÒ»ÏÂ½ÓÏßÓÐÃ»ÓÐÎÊÌâ Èç¹ûÃ»ÎÊÌâ¿ÉÄÜ¾ÍÊÇ»µÁË
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+                // ï¿½ï¿½Ã´ï¿½ï¿½ï¿½Ç´ï¿½ï¿½ï¿½Í¨ï¿½Å³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½Ë³ï¿½ï¿½ï¿½
+                // ï¿½ï¿½ï¿½Ò»ï¿½Â½ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¾ï¿½ï¿½Ç»ï¿½ï¿½ï¿½
                 zf_log(0, "MT9V03X set config error.");
                 uart_rx_interrupt(MT9V03X_COF_UART, 0);
                 set_camera_type(NO_CAMERE, NULL, NULL, NULL);
@@ -498,12 +596,12 @@ uint8 mt9v03x_init (void)
                 break;
             }
 
-            // »ñÈ¡ÅäÖÃ±ãÓÚ²é¿´ÅäÖÃÊÇ·ñÕýÈ·
+            // ï¿½ï¿½È¡ï¿½ï¿½ï¿½Ã±ï¿½ï¿½Ú²é¿´ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½È·
             if(mt9v03x_get_config(mt9v03x_get_confing_buffer))
             {
-                // Èç¹û³ÌÐòÔÚÊä³öÁË¶ÏÑÔÐÅÏ¢ ²¢ÇÒÌáÊ¾³ö´íÎ»ÖÃÔÚÕâÀï
-                // ÄÇÃ´¾ÍÊÇ´®¿ÚÍ¨ÐÅ³ö´í²¢³¬Ê±ÍË³öÁË
-                // ¼ì²éÒ»ÏÂ½ÓÏßÓÐÃ»ÓÐÎÊÌâ Èç¹ûÃ»ÎÊÌâ¿ÉÄÜ¾ÍÊÇ»µÁË
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+                // ï¿½ï¿½Ã´ï¿½ï¿½ï¿½Ç´ï¿½ï¿½ï¿½Í¨ï¿½Å³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½Ë³ï¿½ï¿½ï¿½
+                // ï¿½ï¿½ï¿½Ò»ï¿½Â½ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¾ï¿½ï¿½Ç»ï¿½ï¿½ï¿½
                 zf_log(0, "MT9V03X get config error.");
                 uart_rx_interrupt(MT9V03X_COF_UART, 0);
                 set_camera_type(NO_CAMERE, NULL, NULL, NULL);
@@ -511,7 +609,15 @@ uint8 mt9v03x_init (void)
                 break;
             }
         }
-        mt9v03x_link_list_num = camera_init(MT9V03X_DATA_ADD, mt9v03x_image[0], MT9V03X_IMAGE_SIZE);
+        mt9v03x_finish_flag = 0;
+        mt9v03x_capture_active = 0;
+        mt9v03x_capture_idx = MT9V03X_BUF_NONE;
+        mt9v03x_ready_idx = MT9V03X_BUF_NONE;
+        mt9v03x_use_idx = MT9V03X_BUF_NONE;
+        mt9v03x_drop_count = 0;
+        mt9v03x_image = mt9v03x_buffer[0];
+        mt9v03x_lost_flag = 1;
+        camera_init(MT9V03X_DATA_ADD, mt9v03x_buffer[0][0], MT9V03X_IMAGE_SIZE);
     }while(0);
     return return_state;
 }

@@ -46,6 +46,10 @@
 
 //====================================================DMA 基础函数====================================================
 uint8 dma_init      (IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_addr, exti_pin_enum eru_pin, exti_trigger_enum trigger, uint32 dma_count);
+/* Finite frame capture: initialize once, restart only at a frame boundary. */
+uint8 dma_init_frame(IfxDma_ChannelId dma_ch, uint8 *source_addr, uint8 *destination_addr, exti_pin_enum eru_pin, exti_trigger_enum trigger, uint32 dma_count);
+void  dma_start_frame(IfxDma_ChannelId dma_ch);
+void  dma_start_frame_to(IfxDma_ChannelId dma_ch, uint8 *destination_addr);
 void  dma_disable   (IfxDma_ChannelId dma_ch);
 void  dma_enable    (IfxDma_ChannelId dma_ch);
 //====================================================DMA 基础函数====================================================

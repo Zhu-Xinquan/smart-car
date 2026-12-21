@@ -70,6 +70,7 @@ void spi_mux (spi_index_enum spi_n, spi_sck_pin_enum sck_pin, spi_mosi_pin_enum 
             else    zf_assert(FALSE);
 
             if      (SPI0_MISO_P20_12 == miso_pin)  set_pin->mrst = &IfxQspi0_MRSTA_P20_12_IN;
+            else if (SPI_MISO_NULL   == miso_pin)  set_pin->mrst = NULL_PTR;
             else    zf_assert(FALSE);
 
             if      (SPI0_CS0_P20_8   == cs_pin)    set_cs->pin   = &IfxQspi0_SLSO0_P20_8_OUT;
@@ -101,6 +102,7 @@ void spi_mux (spi_index_enum spi_n, spi_sck_pin_enum sck_pin, spi_mosi_pin_enum 
 
             if      (SPI1_MISO_P10_1  == miso_pin)  set_pin->mrst = &IfxQspi1_MRSTA_P10_1_IN;
             else if (SPI1_MISO_P11_3  == miso_pin)  set_pin->mrst = &IfxQspi1_MRSTB_P11_3_IN;
+            else if (SPI_MISO_NULL   == miso_pin)  set_pin->mrst = NULL_PTR;
             else    zf_assert(FALSE);
 
             if      (SPI1_CS0_P20_8   == cs_pin )   set_cs->pin   = &IfxQspi1_SLSO0_P20_8_OUT;
@@ -136,6 +138,7 @@ void spi_mux (spi_index_enum spi_n, spi_sck_pin_enum sck_pin, spi_mosi_pin_enum 
             else if (SPI2_MISO_P15_7  == miso_pin)  set_pin->mrst = &IfxQspi2_MRSTB_P15_7_IN;
             else if (SPI2_MISO_P21_2  == miso_pin)  set_pin->mrst = &IfxQspi2_MRSTCN_P21_2_IN;
             else if (SPI2_MISO_P21_3  == miso_pin)  set_pin->mrst = &IfxQspi2_MRSTCP_P21_3_IN;
+            else if (SPI_MISO_NULL   == miso_pin)  set_pin->mrst = NULL_PTR;
             else    zf_assert(FALSE);
 
             if      (SPI2_CS0_P15_2   == cs_pin)    set_cs->pin   = &IfxQspi2_SLSO0_P15_2_OUT;
@@ -172,6 +175,7 @@ void spi_mux (spi_index_enum spi_n, spi_sck_pin_enum sck_pin, spi_mosi_pin_enum 
             else if (SPI3_MISO_P21_2  == miso_pin)  set_pin->mrst = &IfxQspi3_MRSTFN_P21_2_IN;
             else if (SPI3_MISO_P21_3  == miso_pin)  set_pin->mrst = &IfxQspi3_MRSTFP_P21_3_IN;
             else if (SPI3_MISO_P33_13 == miso_pin)  set_pin->mrst = &IfxQspi3_MRSTD_P33_13_IN;
+            else if (SPI_MISO_NULL   == miso_pin)  set_pin->mrst = NULL_PTR;
             else    zf_assert(FALSE);
 
             if      (SPI3_CS0_P02_4   == cs_pin)    set_cs->pin   = &IfxQspi3_SLSO0_P02_4_OUT;
@@ -986,7 +990,10 @@ void spi_init (spi_index_enum spi_n, spi_mode_enum mode, uint32 baud, spi_sck_pi
     // 如果从此处进入断言，则说明初始化SPI时，模块号和引脚并不是同一模块
     zf_assert(spi_n == (sck_pin / 100));
     zf_assert(spi_n == (mosi_pin / 100));
-    zf_assert(spi_n == (miso_pin / 100));
+    if(SPI_MISO_NULL != miso_pin)
+    {
+        zf_assert(spi_n == (miso_pin / 100));
+    }
     if(SPI_CS_NULL != cs_pin)
     {
         zf_assert(spi_n == (cs_pin / 100));

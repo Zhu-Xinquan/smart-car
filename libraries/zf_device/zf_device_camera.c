@@ -140,7 +140,7 @@ uint8 camera_init (uint8 *source_addr, uint8 *destination_addr, uint32 image_siz
             {
                 gpio_init((gpio_pin_enum)(MT9V03X_DATA_PIN + num), GPI, GPIO_LOW, GPI_FLOATING_IN);
             }
-            link_list_num = dma_init(MT9V03X_DMA_CH,
+            link_list_num = dma_init_frame(MT9V03X_DMA_CH,
                                      source_addr,
                                      destination_addr,
                                      MT9V03X_PCLK_PIN,

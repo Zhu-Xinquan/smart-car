@@ -55,7 +55,7 @@
 // 定义按键引脚 用户可以新增可以修改 默认定义四个按键
 // 定义按键顺序对应下方 key_index_enum 枚举体中定义的顺序
 // 如果用户可以新增按键 那么需要同步在下方 key_index_enum 枚举体中新增按键
-#define KEY_LIST                    {P22_0, P22_2, P32_4, P23_1, P22_1}
+#define KEY_LIST                    {P20_10, P20_7, P20_8, P20_9, P20_6}
 /* Five keys now (F1..F5); list order = KEY_1..KEY_5. See code/menu.h. */
 
 #define KEY_RELEASE_LEVEL           (GPIO_HIGH)                                 // 按键的默认状态 也就是按键释放状态的电平

@@ -87,12 +87,12 @@
                                                                                 //                  如果自动曝光开启  EXP_TIME命令设置自动曝光时间的上限
                                                                                 //                  一般情况是不需要开启自动曝光设置 如果遇到光线非常不均匀的情况可以尝试设置自动曝光，增加图像稳定性
 #define MT9V03X_EXP_TIME_DEF    ( 200 )                                         // 曝光时间         摄像头收到后会自动计算出最大曝光时间，如果设置过大则设置为计算出来的最大曝光值
-#define MT9V03X_FPS_DEF         ( 50  )                                         // 图像帧率         摄像头收到后会自动计算出最大FPS，如果过大则设置为计算出来的最大FPS
+#define MT9V03X_FPS_DEF         ( 100 )                                         // 图像帧率         摄像头收到后会自动计算出最大FPS，如果过大则设置为计算出来的最大FPS
 #define MT9V03X_LR_OFFSET_DEF   ( 0   )                                         // 图像左右偏移量   正值 右偏移   负值 左偏移  列为188 376 752时无法设置偏移
                                                                                 //                  摄像头收偏移数据后会自动计算最大偏移，如果超出则设置计算出来的最大偏移
 #define MT9V03X_UD_OFFSET_DEF   ( 0   )                                         // 图像上下偏移量   正值 上偏移   负值 下偏移  行为120 240 480时无法设置偏移
                                                                                 //                  摄像头收偏移数据后会自动计算最大偏移，如果超出则设置计算出来的最大偏移
-#define MT9V03X_GAIN_DEF        ( 32  )                                         // 图像增益         范围 [16-64]  增益可以在曝光时间固定的情况下改变图像亮暗程度
+#define MT9V03X_GAIN_DEF        ( 28   )                                         // 图像增益         范围 [16-64]  增益可以在曝光时间固定的情况下改变图像亮暗程度
 #define MT9V03X_PCLK_MODE_DEF   ( 0   )                                         // 像素时钟模式     范围 [0-1]    默认：0 可选参数为：[0：不输出消隐信号,1：输出消隐信号]
                                                                                 //                  通常都设置为0，如果使用CH32V307的DVP接口或STM32的DCMI接口采集需要设置为1
                                                                                 //                  仅总钻风 MT9V034 V1.5 以及以上版本支持该命令
@@ -134,7 +134,8 @@ typedef enum
 
 //================================================声明 MT9V03X 全局变量================================================
 extern vuint8    mt9v03x_finish_flag;                                           // 一场图像采集完成标志位
-extern uint8    mt9v03x_image[MT9V03X_H][MT9V03X_W];                            // 图像数据存储数组
+extern uint8    (*mt9v03x_image)[MT9V03X_W];                   /* current read buffer */
+extern vuint32  mt9v03x_drop_count;                            /* replaced before take */
 //================================================声明 MT9V03X 全局变量================================================
 
 
@@ -144,5 +145,10 @@ uint8       mt9v03x_set_exposure_time   (uint16 light);                         
 uint8       mt9v03x_set_reg             (uint8 addr, uint16 data);              // 对摄像头内部寄存器进行写操作
 uint8       mt9v03x_init                (void);                                 // MT9V03X 摄像头初始化
 //================================================声明 MT9V03X 基础函数================================================
+
+/* DMA double-buffer frame API (CPU0 only). */
+uint8 (*mt9v03x_frame_take(void))[MT9V03X_W];
+void        mt9v03x_frame_release      (void);
+void        mt9v03x_frame_discard      (void);
 
 #endif

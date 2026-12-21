@@ -86,6 +86,7 @@ typedef enum                                                                    
     SPI2_MISO_P15_2  = 2*102+2*6 , SPI2_MISO_P15_4, SPI2_MISO_P15_7, SPI2_MISO_P21_2, SPI2_MISO_P21_3,                      // SPI2 MISO引脚可选范围
 
     SPI3_MISO_P02_5  = 3*102+2*6 , SPI3_MISO_P22_1, SPI3_MISO_P21_2, SPI3_MISO_P21_3, SPI3_MISO_P33_13,                     // SPI3 MISO引脚可选范围
+    SPI_MISO_NULL = 0xFFFF,  // No physical MISO pin (transmit-only devices).
 }spi_miso_pin_enum;
 
 typedef enum                                        // 枚举SPI CS引脚 此枚举定义不允许用户修改

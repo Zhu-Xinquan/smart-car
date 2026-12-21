@@ -59,25 +59,29 @@
 #if TFT180_USE_SOFT_SPI                                                         // 这两段 颜色正常的才是正确的 颜色灰的就是没有用的
 //====================================================软件 SPI 驱动====================================================
 #define TFT180_SOFT_SPI_DELAY           (0 )                                    // 软件 SPI 的时钟延时周期 数值越小 SPI 通信速率越快
-#define TFT180_SCL_PIN                  (P15_3)                                 // 软件 SPI SCK 引脚
-#define TFT180_SDA_PIN                  (P15_5)                                 // 软件 SPI MOSI 引脚
+#define TFT180_SCL_PIN                  (P22_1)                                 // 软件 SPI SCK 引脚
+#define TFT180_SDA_PIN                  (P22_0)                                 // 软件 SPI MOSI 引脚
 //====================================================软件 SPI 驱动====================================================
 #else
 //====================================================硬件 SPI 驱动====================================================
 #define TFT180_SPI_SPEED                (60*1000*1000)                          // 硬件 SPI 速率
-#define TFT180_SPI                      (SPI_2)                                 // 硬件 SPI 号
-#define TFT180_SCL_PIN                  (SPI2_SCLK_P15_3)                       // 硬件 SPI SCK 引脚
-#define TFT180_SDA_PIN                  (SPI2_MOSI_P15_5)                       // 硬件 SPI MOSI 引脚
-#define TFT180_SDA_PIN_IN               (SPI2_MISO_P15_4)                       // 硬件 SPI MISO 引脚  TFT没有MISO引脚，但是这里任然需要定义，在spi的初始化时需要使用
+#define TFT180_SPI                      (SPI_3)                                 // 硬件 SPI 号
+#define TFT180_SCL_PIN                  (SPI3_SCLK_P22_1)                       // 硬件 SPI SCK 引脚
+#define TFT180_SDA_PIN                  (SPI3_MOSI_P22_0)                       // 硬件 SPI MOSI 引脚
+#define TFT180_SDA_PIN_IN               (SPI_MISO_NULL)                         // TFT has no MISO connection.
 //====================================================硬件 SPI 驱动====================================================
 #endif
 
-#define TFT180_RES_PIN                  (P15_1)                                 // 液晶复位引脚定义
-#define TFT180_DC_PIN                   (P15_0)                                 // 液晶命令位引脚定义
-#define TFT180_CS_PIN                   (P15_2)                                 // CS 片选引脚
-#define TFT180_BL_PIN                   (P15_4)                                 // 液晶背光引脚定义
+#define TFT180_RES_PIN                  (P23_1)                                 // 液晶复位引脚定义
+#define TFT180_DC_PIN                   (P22_2)                                 // 液晶命令位引脚定义
+#define TFT180_CS_PIN                   (P22_3)                                 // CS 片选引脚
+// INTERFACE/H1: BLK is NC; do not configure an unrelated MCU GPIO.
+#define TFT180_USE_BACKLIGHT_PIN        (0)
+#if TFT180_USE_BACKLIGHT_PIN
+#define TFT180_BL_PIN                   (P15_4)
+#endif
 
-#define TFT180_DEFAULT_DISPLAY_DIR      (TFT180_PORTAIT)                        // 默认的显示方向
+#define TFT180_DEFAULT_DISPLAY_DIR      (TFT180_CROSSWISE_180)                        // 默认的显示方向
 #define TFT180_DEFAULT_PENCOLOR         (RGB565_RED)                            // 默认的画笔颜色
 #define TFT180_DEFAULT_BGCOLOR          (RGB565_WHITE)                          // 默认的背景颜色
 #define TFT180_DEFAULT_DISPLAY_FONT     (TFT180_8X16_FONT)                      // 默认的字体模式
@@ -85,7 +89,11 @@
 #define TFT180_DC(x)                    ((x) ? (gpio_high(TFT180_DC_PIN))  : (gpio_low(TFT180_DC_PIN)))
 #define TFT180_RST(x)                   ((x) ? (gpio_high(TFT180_RES_PIN)) : (gpio_low(TFT180_RES_PIN)))
 #define TFT180_CS(x)                    ((x) ? (gpio_high(TFT180_CS_PIN))  : (gpio_low(TFT180_CS_PIN)))
+#if TFT180_USE_BACKLIGHT_PIN
 #define TFT180_BLK(x)                   ((x) ? (gpio_high(TFT180_BL_PIN))  : (gpio_low(TFT180_BL_PIN)))
+#else
+#define TFT180_BLK(x)                   ((void)(x))
+#endif
 //=================================================定义 TFT180 基本配置================================================
 
 
